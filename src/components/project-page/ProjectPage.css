@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Works Section (Rekhchand Sahu Directory Architecture)
+   ========================================================================== */
+
+.more-projects-contain {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.more-projects-heading {
+  margin-bottom: 2rem;
+}
+
+.h2-tag {
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  color: var(--title-color);
+  letter-spacing: -0.02em;
+  transition: color 0.35s ease;
+}
+
+.more-projects-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.more-project-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4fr 5fr 1fr;
+  align-items: center;
+  padding: 1.8rem 1rem;
+  background-color: transparent;
+  user-select: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.25s ease, border-color 0.35s ease;
+  border-top: 1px solid var(--border-color);
+}
+
+.more-project-item:last-child {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.more-project-item:hover {
+  background-color: var(--bg-hover);
+  z-index: 30;
+}
+
+.mp-title {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--title-color);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.more-project-item:hover .mp-title {
+  color: var(--title-color);
+  transform: translateX(4px);
+  opacity: 0.75;
+}
+
+.mp-number {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.35s ease;
+}
+
+.mp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.mp-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-color);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.35s ease;
+}
+
+.more-project-item:hover .mp-tag {
+  border-color: var(--title-secondary);
+}
+
+.mp-arrow {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.more-project-item:hover .mp-arrow {
+  color: var(--title-color);
+  transform: translate(3px, -3px);
+}
+
+/* Hover Preview Card */
+.mp-preview-floating {
+  position: absolute;
+  right: clamp(1.5rem, 3vw, 3rem);
+  top: 50%;
+  transform: translateY(-50%) scale(0.92);
+  width: clamp(380px, 34vw, 480px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid var(--border-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 25;
+  background-color: #ffffff;
+}
+
+.more-project-item:hover .mp-preview-floating {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.mp-preview-floating img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 850px) {
+  .more-projects-contain {
+    margin-top: 1rem;
+  }
+
+  .more-projects-heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .more-project-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title arrow"
+      "tags  tags";
+    gap: 0.75rem 1rem;
+    padding: 1.35rem 0;
+    align-items: center;
+  }
+
+  .more-project-item:active {
+    background-color: var(--bg-hover);
+  }
+
+  .mp-title {
+    grid-area: title;
+    font-size: clamp(1.2rem, 5vw, 1.45rem);
+    gap: 8px;
+  }
+
+  .more-project-item:hover .mp-title {
+    transform: none;
+  }
+
+  .mp-number {
+    font-size: 0.75rem;
+  }
+
+  .mp-arrow {
+    grid-area: arrow;
+    align-self: center;
+    padding-left: 0.5rem;
+  }
+
+  .mp-tags {
+    grid-area: tags;
+    gap: 6px;
+  }
+
+  .mp-tag {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+  }
+
+  .mp-preview-floating {
+    display: none;
+  }
+}

@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Design System & Global Tokens: Sreesaran E Personal Portfolio
+   Minimalist Scandinavian / Editorial System with Dynamic Color Canvas
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", sans-serif;
+  --base-font-size: 18px;
+
+  /* Default Canvas: Soft Neutral Grey with Coordinated Typography */
+  --bg-color: #ededf0;               /* Neutral soft-grey background plane */
+  --bg-white: #ffffff;               /* Pure crisp white surface, menu & cards */
+  --bg-surface: #e4e4e8;             /* Subtle secondary surface */
+  --bg-hover: rgba(0, 0, 0, 0.04);   /* Subtle row/card hover illumination */
+
+  --title-color: #0d0d0f;            /* Primary headlines & emphasis */
+  --title-secondary: #71717a;        /* Subheadings, lead spans & secondary labels */
+  --body-color: #4b4b53;             /* Paragraph body text */
+  --text-muted: #848490;             /* Metadata, numbers & eyebrows */
+
+  --border-color: #d8d8e0;           /* Hairline divider */
+  --border-light: #e4e4ea;           /* Faint separator */
+
+  --tag-bg: #ffffff;                 /* Pure white capsule badge */
+  --tag-border: #d8d8e0;
+  --tag-color: #3f3f46;
+
+  /* Spacing & Layout */
+  --content-max-width: 1320px;
+  --container-width: 1440px;
+  --space-unit: 1rem;
+  --radius: 6px;
+  --radius-full: 9999px;
+
+  color-scheme: light;
+}
+
+/* Base Resets */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  position: relative;
+  width: 100%;
+  scroll-behavior: smooth;
+  font-family: var(--font-primary);
+  font-size: var(--base-font-size);
+  line-height: 1.6;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--body-color);
+  background-color: var(--bg-color);
+  font: inherit;
+  font-weight: 400;
+  overflow-x: hidden;
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+}
+
+::selection {
+  background-color: #0d0d0f;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px dashed #0d0d0f;
+  outline-offset: 4px;
+}
+
+/* Custom Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 250ms ease, opacity 250ms ease, border-color 250ms ease, transform 250ms ease;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  color: var(--title-color);
+  font-weight: 700;
+  line-height: 1.18;
+  transition: color 0.35s ease;
+}
+
+/* Layout Frames */
+.site-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 2.5rem clamp(1.5rem, 5vw, 4rem) 5rem;
+}
+
+.home-container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}

@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Header & Navigation (In-page Merged White Menu Plane)
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1.5rem, 5vw, 4rem) 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  box-sizing: border-box;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.brand-text {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.brand-char {
+  display: inline-block;
+  color: var(--title-color);
+  -webkit-text-stroke: 0px transparent;
+  transition: color 0.15s ease,
+              -webkit-text-stroke 0.15s ease,
+              transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.brand-char:hover {
+  color: transparent;
+  -webkit-text-stroke: 1.8px var(--title-color);
+  font-size: 50px;
+  transform: translateY(-2px);
+}
+
+.brand-char-space {
+  display: inline-block;
+  width: 0.32em;
+}
+
+.header-menu-anchor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 38px;
+  height: 28px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Theme Color Switcher Circle Button (Visible when menu is open)
+   Positioned absolutely to the left of the close button to ensure zero layout shift
+   ========================================================================== */
+
+.theme-circle-btn {
+  position: absolute;
+  top: 50%;
+  right: 52px; /* 38px toggle button + 14px gap */
+  margin-top: -14px; /* Perfectly centered with 28px anchor height */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #d8d8e0;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  z-index: 1050;
+  animation: circleFadeIn 0.2s ease forwards;
+}
+
+@keyframes circleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.theme-circle-btn:hover {
+  transform: scale(1.15);
+  border-color: #0d0d0f;
+}
+
+.theme-circle-preview {
+  display: block;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s ease;
+}
+
+.theme-circle-btn:hover .theme-circle-preview {
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   Olaolu Morphing Toggle Button: 2 lines -> X in-place
+   ========================================================================== */
+
+.olaolu-toggle-btn {
+  position: relative;
+  z-index: 1050;
+  width: 38px;
+  height: 28px;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-line {
+  display: block;
+  height: 2px;
+  background-color: var(--title-color);
+  border-radius: 1px;
+  position: absolute;
+  right: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              top 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.25s ease;
+}
+
+.toggle-line-top {
+  top: 5px;
+  width: 24px;
+}
+
+.toggle-line-bottom {
+  top: 17px;
+  width: 17px;
+}
+
+.olaolu-toggle-btn:hover .toggle-line-bottom {
+  width: 24px;
+}
+
+/* Morph to symmetrical X; stays dark against the white menu plane */
+.olaolu-toggle-btn.toggle-open .toggle-line {
+  background-color: #0d0d0f;
+}
+
+.olaolu-toggle-btn.toggle-open .toggle-line-top {
+  top: 11px;
+  width: 24px;
+  transform: rotate(45deg);
+}
+
+.olaolu-toggle-btn.toggle-open .toggle-line-bottom {
+  top: 11px;
+  width: 24px;
+  transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   White Menu Plane (Always crisp dark text on white surface)
+   ========================================================================== */
+
+.olaolu-menu-plane {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 360px;
+  max-width: calc(100vw - 2.5rem);
+  background-color: #ffffff;
+  border-radius: 0;
+  border: none;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  padding: 12px 14px 2rem 2rem;
+  z-index: 1040;
+  transform-origin: 100% 0;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.25s;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.olaolu-menu-plane.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.olaolu-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  margin-bottom: 0.85rem;
+}
+
+.olaolu-toggle-spacer {
+  width: 38px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.olaolu-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.olaolu-menu-link {
+  display: inline-block;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: #0d0d0f; /* Always high-contrast black on white plane */
+  letter-spacing: -0.015em;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.olaolu-menu-link:hover {
+  opacity: 0.6;
+  transform: translateX(4px);
+}
+
+.olaolu-menu-link.active {
+  font-weight: 700;
+  color: #000000;
+}
+
+.olaolu-menu-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #e4e4ea;
+  margin: 1.75rem 0 1.5rem;
+}
+
+.olaolu-menu-email-wrap {
+  margin-bottom: 1.35rem;
+}
+
+.olaolu-menu-email {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #0d0d0f; /* Always high-contrast black on white plane */
+  letter-spacing: -0.01em;
+  transition: opacity 0.2s ease;
+}
+
+.olaolu-menu-email:hover {
+  opacity: 0.6;
+}
+
+.olaolu-menu-social-row {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.olaolu-menu-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #52525b; /* Always dark neutral grey on white plane */
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.olaolu-menu-social-link:hover {
+  color: #0d0d0f;
+  transform: translateY(-1px);
+}
+
+.olaolu-menu-social-link svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.olaolu-menu-social-link:hover svg {
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 850px) {
+  .site-header {
+    padding-top: 1.75rem;
+    padding-bottom: 1rem;
+  }
+
+  .olaolu-menu-plane {
+    top: -12px;
+    right: -12px;
+    width: min(340px, calc(100vw - 2rem));
+    padding: 12px 14px 1.75rem 1.5rem;
+  }
+}

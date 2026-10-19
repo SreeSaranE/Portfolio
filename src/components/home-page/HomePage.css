@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Home Page Typography & Layout
+   ========================================================================== */
+
+.hero-eyebrow {
+  margin: 0 0 2.25rem;
+  color: var(--text-muted);
+  font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  transition: color 0.35s ease;
+}
+
+.hero-lead {
+  max-width: 1280px;
+  margin: 0 0 2.5rem;
+  color: var(--title-color);
+  font-size: clamp(1.6rem, 2.7vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  transition: color 0.35s ease;
+}
+
+.hero-lead span {
+  color: var(--title-secondary);
+  transition: color 0.35s ease;
+}
+
+.hero-body {
+  max-width: 1200px;
+  color: var(--body-color);
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.65;
+  letter-spacing: -0.012em;
+  transition: color 0.35s ease;
+}
+
+.hero-body p {
+  margin-top: 0;
+  margin-bottom: 1.65rem;
+}
+
+.hero-body strong {
+  color: var(--title-color);
+  font-weight: 600;
+  transition: color 0.35s ease;
+}
+
+/* Playful Editorial Strikethrough */
+.strike-word {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--title-secondary);
+  color: var(--text-muted);
+  font-weight: inherit;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, color 0.2s ease, text-decoration-color 0.2s ease;
+  cursor: default;
+}
+
+.strike-word:hover {
+  opacity: 1;
+  color: var(--title-color);
+  text-decoration-color: var(--title-color);
+}
+
+.contact-trigger {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  margin-top: 1rem;
+  padding-bottom: 0.3rem;
+  color: var(--title-color);
+  border-bottom: 2px solid var(--title-color);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 0.35s ease, border-color 0.35s ease, opacity 0.2s ease;
+}
+
+.contact-trigger.secondary {
+  color: var(--title-secondary);
+  border-bottom-color: var(--border-color);
+}
+
+.contact-trigger.secondary:hover {
+  color: var(--title-color);
+  border-bottom-color: var(--title-color);
+}
+
+.contact-trigger svg {
+  width: 0.95em;
+  height: 0.95em;
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.contact-trigger:hover svg {
+  transform: translate(0.18em, -0.18em);
+}
