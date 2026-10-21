@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Obsidian Graph View Component Styles
+   ========================================================================== */
+
+.obsidian-graph-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(520px, 72vh, 740px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: transparent;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+  transition: border-color 0.35s ease;
+}
+
+.obsidian-graph-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.obsidian-graph-canvas:active {
+  cursor: grabbing;
+}
+
+.obsidian-graph-canvas.hovering {
+  cursor: pointer;
+}
+
+/* Floating HUD Controls (Zoom In/Out, Reset) */
+.obsidian-hud-controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.obsidian-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: 6px;
+  color: var(--title-color);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.obsidian-hud-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--title-secondary);
+  transform: scale(1.06);
+}
+
+.obsidian-hud-btn:active {
+  transform: scale(0.95);
+}
+
+/* Legend Badge */
+.obsidian-graph-legend {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.legend-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--title-color);
+  letter-spacing: 0.02em;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.legend-dot.root {
+  background-color: var(--title-color);
+}
+
+.legend-dot.hub {
+  background-color: transparent;
+  border: 1.8px solid var(--title-color);
+}
+
+.legend-dot.leaf {
+  background-color: var(--border-color);
+}
+
+/* Floating Selected Node Details Card */
+.obsidian-node-card {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  width: 340px;
+  max-width: calc(100% - 2.5rem);
+  background-color: var(--tag-bg);
+  border: 1.5px solid var(--tag-border);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+  z-index: 20;
+  animation: nodeCardIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nodeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.node-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.65rem;
+}
+
+.node-card-thumb-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.node-card-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.node-card-title-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.node-card-category {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--title-secondary);
+  margin-bottom: 2px;
+}
+
+.node-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--title-color);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-card-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  color: var(--title-secondary);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.node-card-close:hover {
+  color: var(--title-color);
+  background-color: var(--bg-hover);
+}
+
+.node-card-desc {
+  font-size: 0.88rem;
+  color: var(--body-color);
+  line-height: 1.55;
+  margin: 0 0 0.85rem 0;
+}
+
+.node-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.node-card-parent {
+  font-size: 0.78rem;
+  color: var(--title-secondary);
+}
+
+.node-card-parent strong {
+  color: var(--title-color);
+  font-weight: 600;
+}
+
+.node-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--title-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.node-card-link:hover {
+  opacity: 0.7;
+}
+
+/* Drag / Navigation Hint */
+.obsidian-drag-hint {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  background-color: var(--tag-bg);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--tag-border);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .obsidian-graph-wrapper {
+    height: 480px;
+  }
+
+  .obsidian-graph-legend {
+    display: none;
+  }
+
+  .obsidian-drag-hint {
+    display: none;
+  }
+
+  .obsidian-node-card {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+    max-width: none;
+  }
+}
