@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { ExternalLink, Plus, Minus, RotateCcw, X, Info } from 'lucide-react';
+import { ExternalLink, Plus, Minus, RotateCcw, X, Info, User } from 'lucide-react';
 import { useTheme } from '../../context/useTheme';
-import { APP_LOGOS, NODE_DEFS, EDGES, type NodeDef, type Edge } from './shelfData';
+import { APP_LOGOS, APP_LOGO_FIT, NODE_DEFS, EDGES, type NodeDef, type Edge } from './shelfData';
 import './ObsidianGraph.css';
 
 /* ─── Data Types ──────────────────────────────────────────────────────── */
@@ -35,72 +35,60 @@ function buildAdjacency(edges: Edge[]): Map<string, Set<string>> {
 }
 
 const ADJACENCY = buildAdjacency(EDGES);
-
-/** Create initial node positions in orbital layout */
-function createNodes(w: number, h: number): SimNode[] {
-  const cx = w / 2;
-  const cy = h / 2;
-
-  return NODE_DEFS.map((def) => {
-    let x = cx;
-    let y = cy;
-
-    if (def.id === 'sreesaran') {
-      // center
-    } else if (def.id === 'mobile') {
-      x = cx - 180;
-      y = cy - 20;
-    } else if (def.id === 'lap') {
-      x = cx + 140;
-      y = cy - 40;
-    } else if (def.id === 'docker') {
-      x = cx + 290;
-      y = cy + 60;
-    } else if (def.parent === 'mobile') {
-      const siblings = NODE_DEFS.filter((n) => n.parent === 'mobile');
-      const idx = siblings.findIndex((n) => n.id === def.id);
-      const angle = ((idx / siblings.length) * Math.PI * 2) - Math.PI * 0.6;
-      const r = 130 + (idx % 2 === 0 ? 12 : -12);
-      x = cx - 180 + Math.cos(angle) * r;
-      y = cy - 20 + Math.sin(angle) * r;
-    } else if (def.parent === 'lap' && def.id !== 'docker') {
-      const siblings = NODE_DEFS.filter((n) => n.parent === 'lap' && n.id !== 'docker');
-      const idx = siblings.findIndex((n) => n.id === def.id);
-      const angle = ((idx / siblings.length) * Math.PI * 1.2) - Math.PI * 0.9;
-      const r = 110 + (idx % 2 === 0 ? 10 : -10);
-      x = cx + 140 + Math.cos(angle) * r;
-      y = cy - 40 + Math.sin(angle) * r;
-    } else if (def.parent === 'docker') {
-      const siblings = NODE_DEFS.filter((n) => n.parent === 'docker');
-      const idx = siblings.findIndex((n) => n.id === def.id);
-      const angle = ((idx / siblings.length) * Math.PI * 2) + Math.PI * 0.2;
-      const r = 110 + (idx % 2 === 0 ? 10 : -10);
-      x = cx + 290 + Math.cos(angle) * r;
-      y = cy + 60 + Math.sin(angle) * r;
-    }
-
-    return {
-      ...def,
-      x,
-      y,
-      vx: 0,
-      vy: 0,
-      radius: nodeRadius(def.group),
-    };
-  });
-}
+const DEF_MAP = new Map(NODE_DEFS.map((d) => [d.id, d]));
 
 /* ─── Physics Constants ───────────────────────────────────────────────── */
 
-const REPULSION_STRENGTH = 900;
-const SPRING_LENGTH_ROOT_HUB = 165;
-const SPRING_LENGTH_HUB_LEAF = 115;
+const REPULSION_STRENGTH = 420;
+const SPRING_LENGTH_ROOT_HUB = 120;
+const SPRING_LENGTH_HUB_LEAF = 85;
 const SPRING_STIFFNESS = 0.055;
 const CENTER_GRAVITY = 0.012;
 const VELOCITY_DECAY = 0.82;
 const ALPHA_DECAY = 0.988;
 const ALPHA_MIN = 0.001;
 const COLLISION_PADDING = 14;
+
+/**
+ * Create initial node positions from the parent/child tree: the root sits at
+ * the center, its children are spread evenly around it, and every other node's
+ * children fan out in an arc pointing away from its own parent.
+ */
+function createNodes(w: number, h: number): SimNode[] {
+  const children = new Map<string, NodeDef[]>();
+  for (const def of NODE_DEFS) {
+    if (!def.parent) continue;
+    if (!children.has(def.parent)) children.set(def.parent, []);
+    children.get(def.parent)!.push(def);
+  }
+
+  const pos = new Map<string, { x: number; y: number }>();
+
+  const place = (def: NodeDef, x: number, y: number, outward: number) => {
+    pos.set(def.id, { x, y });
+    const kids = children.get(def.id) ?? [];
+    const n = kids.length;
+    const isRoot = !def.parent;
+    const arc = isRoot ? Math.PI * 2 : Math.min(Math.PI * 1.5, n * 0.9);
+
+    kids.forEach((kid, i) => {
+      const angle = isRoot
+        ? Math.PI + (i / n) * arc
+        : outward + (n === 1 ? 0 : (i / (n - 1) - 0.5) * arc);
+      const r = isRoot ? SPRING_LENGTH_ROOT_HUB : SPRING_LENGTH_HUB_LEAF + (i % 2 === 0 ? 10 : -10);
+      place(kid, x + Math.cos(angle) * r, y + Math.sin(angle) * r, angle);
+    });
+  };
+
+  for (const root of NODE_DEFS.filter((d) => !d.parent)) {
+    place(root, w / 2, h / 2, 0);
+  }
+
+  return NODE_DEFS.map((def) => {
+    const p = pos.get(def.id) ?? { x: w / 2, y: h / 2 };
+    return { ...def, x: p.x, y: p.y, vx: 0, vy: 0, radius: nodeRadius(def.group) };
+  });
+}
 
 /* ─── Component ───────────────────────────────────────────────────────── */
 
@@ -113,7 +101,7 @@ export function ObsidianGraph() {
   // Simulation state
   const nodesRef = useRef<SimNode[]>([]);
   const alphaRef = useRef(1);
-  const animRef = useRef<number>(0);
+  const wakeRef = useRef<() => void>(() => {});
   const themeRef = useRef(currentTheme);
 
   // Preloaded image map
@@ -122,6 +110,8 @@ export function ObsidianGraph() {
   // Transform (pan + zoom)
   const zoomRef = useRef(1);
   const panRef = useRef({ x: 0, y: 0 });
+  // Keep the whole graph framed until the user zooms, pans or drags
+  const autoFitRef = useRef(true);
 
   // Interaction
   const hoveredIdRef = useRef<string | null>(null);
@@ -131,29 +121,64 @@ export function ObsidianGraph() {
   const panStartRef = useRef({ x: 0, y: 0 });
 
   // React UI state
-  const [selectedNode, setSelectedNode] = useState<SimNode | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selectedNode = selectedId ? DEF_MAP.get(selectedId) ?? null : null;
   const [isHovering, setIsHovering] = useState(false);
   const [, forceRender] = useState(0);
 
-  // Preload app icon images
+  // Preload app icon images (redraw once each one arrives)
   useEffect(() => {
     const map = new Map<string, HTMLImageElement>();
     Object.entries(APP_LOGOS).forEach(([id, src]) => {
       const img = new Image();
+      img.onload = () => wakeRef.current();
       img.src = src;
       map.set(id, img);
     });
     imageMapRef.current = map;
   }, []);
 
-  // Keep theme ref in sync
+  // Keep theme ref in sync and redraw
   useEffect(() => {
     themeRef.current = currentTheme;
+    wakeRef.current();
   }, [currentTheme]);
+
+  /** Ease zoom/pan toward a view that frames every node */
+  const fitView = useCallback((ease = 0.12) => {
+    const container = containerRef.current;
+    const nodes = nodesRef.current;
+    if (!container || nodes.length === 0) return;
+
+    const { width: w, height: h } = container.getBoundingClientRect();
+    const pad = 36;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const n of nodes) {
+      minX = Math.min(minX, n.x - n.radius);
+      maxX = Math.max(maxX, n.x + n.radius);
+      minY = Math.min(minY, n.y - n.radius);
+      maxY = Math.max(maxY, n.y + n.radius + 22); // label below the node
+    }
+
+    const zoom = Math.min(1, Math.max(0.4, Math.min(
+      (w - pad * 2) / (maxX - minX),
+      (h - pad * 2) / (maxY - minY),
+    )));
+    const bx = (minX + maxX) / 2;
+    const by = (minY + maxY) / 2;
+    const target = { x: -zoom * (bx - w / 2), y: -zoom * (by - h / 2) };
+
+    zoomRef.current += (zoom - zoomRef.current) * ease;
+    panRef.current = {
+      x: panRef.current.x + (target.x - panRef.current.x) * ease,
+      y: panRef.current.y + (target.y - panRef.current.y) * ease,
+    };
+  }, []);
 
   /** Reheat the simulation (wake it up) */
   const reheat = useCallback((energy = 0.5) => {
     alphaRef.current = Math.max(alphaRef.current, energy);
+    wakeRef.current();
   }, []);
 
   /* ─── Force simulation tick ──────────────────────────────────────────── */
@@ -211,7 +236,7 @@ export function ObsidianGraph() {
 
       const isRootHub = a.group === 'root' || b.group === 'root';
       const isHubHub = a.group === 'hub' && b.group === 'hub';
-      const targetDist = isRootHub ? SPRING_LENGTH_ROOT_HUB : (isHubHub ? 135 : SPRING_LENGTH_HUB_LEAF);
+      const targetDist = isRootHub ? SPRING_LENGTH_ROOT_HUB : (isHubHub ? 100 : SPRING_LENGTH_HUB_LEAF);
       const displacement = dist - targetDist;
       const force = displacement * SPRING_STIFFNESS * alpha;
 
@@ -318,9 +343,11 @@ export function ObsidianGraph() {
         ctx.lineWidth = 1;
         ctx.globalAlpha = 0.08;
       } else {
-        ctx.strokeStyle = theme.borderColor;
+        // Saturated themes (red, blue) have a translucent border colour that
+        // vanishes against the background, so use the light title colour there.
+        ctx.strokeStyle = theme.isDarkText ? theme.borderColor : theme.titleColor;
         ctx.lineWidth = 1.3;
-        ctx.globalAlpha = 0.45;
+        ctx.globalAlpha = theme.isDarkText ? 0.45 : 0.5;
       }
       ctx.stroke();
     }
@@ -356,24 +383,43 @@ export function ObsidianGraph() {
         ctx.globalAlpha = 1;
       }
 
-      // Solid background circle (keeps logo crisp across dark/light themes)
+      const fit = APP_LOGO_FIT[node.id];
+
+      // Solid background circle: the logo's own colour for square logos, else white
       ctx.beginPath();
       ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = node.id === 'sreesaran' ? theme.titleColor : (fit?.bg ?? '#ffffff');
       ctx.fill();
 
-      // Render App Icon Logo
-      const img = imageMapRef.current.get(node.id);
-      if (img && img.complete && img.naturalWidth > 0) {
+      if (node.id === 'sreesaran') {
+        // User glyph (lucide "user" paths) in the page background colour
+        const s = (node.radius * 1.15) / 24;
         ctx.save();
+        ctx.translate(node.x - 12 * s, node.y - 12 * s);
+        ctx.scale(s, s);
+        ctx.strokeStyle = theme.bg;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke(new Path2D('M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'));
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius - 1, 0, Math.PI * 2);
-        ctx.clip();
-
-        const pad = node.group === 'root' ? 0 : 2;
-        const r = node.radius - pad;
-        ctx.drawImage(img, node.x - r, node.y - r, r * 2, r * 2);
+        ctx.arc(12, 7, 4, 0, Math.PI * 2);
+        ctx.stroke();
         ctx.restore();
+      } else {
+        // Render App Icon Logo
+        const img = imageMapRef.current.get(node.id);
+        if (img && img.complete && img.naturalWidth > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, node.radius - 1, 0, Math.PI * 2);
+          ctx.clip();
+
+          // Square logos fill the circle edge to edge; others keep a small inset
+          const r = fit ? node.radius * fit.zoom : node.radius - 2;
+          ctx.drawImage(img, node.x - r, node.y - r, r * 2, r * 2);
+          ctx.restore();
+        }
       }
 
       // Outer border stroke
@@ -437,7 +483,7 @@ export function ObsidianGraph() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let running = true;
+    let rafId = 0;
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -459,8 +505,9 @@ export function ObsidianGraph() {
     });
     observer.observe(container);
 
+    // Runs only while the simulation is hot; wake() restarts it on demand.
     const loop = () => {
-      if (!running) return;
+      rafId = 0;
 
       const rect = container.getBoundingClientRect();
       const w = rect.width;
@@ -468,19 +515,25 @@ export function ObsidianGraph() {
       const dpr = window.devicePixelRatio || 1;
 
       tick(w / 2, h / 2);
+      if (autoFitRef.current) fitView();
       draw(ctx, w, h, dpr);
 
-      animRef.current = requestAnimationFrame(loop);
+      if (alphaRef.current >= ALPHA_MIN) rafId = requestAnimationFrame(loop);
     };
 
-    animRef.current = requestAnimationFrame(loop);
+    const wake = () => {
+      if (!rafId) rafId = requestAnimationFrame(loop);
+    };
+    wakeRef.current = wake;
+    wake();
 
     return () => {
-      running = false;
-      cancelAnimationFrame(animRef.current);
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      wakeRef.current = () => {};
       observer.disconnect();
     };
-  }, [tick, draw, reheat]);
+  }, [tick, draw, reheat, fitView]);
 
   /* ─── Non-passive Wheel Listener (Fixes Page Scrolling) ───────────────── */
 
@@ -492,6 +545,7 @@ export function ObsidianGraph() {
       // Prevents the browser from scrolling the entire webpage
       e.preventDefault();
       e.stopPropagation();
+      autoFitRef.current = false;
 
       const factor = e.deltaY < 0 ? 1.09 : 0.91;
       zoomRef.current = Math.min(2.5, Math.max(0.4, zoomRef.current * factor));
@@ -550,10 +604,12 @@ export function ObsidianGraph() {
 
     const hit = hitTest(e.clientX, e.clientY);
     if (hit) {
+      autoFitRef.current = false;
       dragNodeIdRef.current = hit.id;
-      setSelectedNode({ ...hit });
+      setSelectedId(hit.id);
       reheat(0.6);
     } else {
+      autoFitRef.current = false;
       isPanningRef.current = true;
     }
   }, [hitTest, reheat]);
@@ -591,6 +647,13 @@ export function ObsidianGraph() {
     }
   }, [clientToWorld, hitTest, reheat]);
 
+  const handlePointerLeave = useCallback(() => {
+    if (hoveredIdRef.current === null) return;
+    hoveredIdRef.current = null;
+    setIsHovering(false);
+    reheat(0.15);
+  }, [reheat]);
+
   const handlePointerUp = useCallback((e: React.PointerEvent) => {
     try { (e.target as HTMLElement).releasePointerCapture(e.pointerId); } catch { /* ok */ }
     dragNodeIdRef.current = null;
@@ -601,20 +664,21 @@ export function ObsidianGraph() {
   /* ─── HUD Controls ──────────────────────────────────────────────────── */
 
   const handleZoomIn = () => {
+    autoFitRef.current = false;
     zoomRef.current = Math.min(2.5, zoomRef.current * 1.2);
     reheat(0.15);
     forceRender((n) => n + 1);
   };
 
   const handleZoomOut = () => {
+    autoFitRef.current = false;
     zoomRef.current = Math.max(0.4, zoomRef.current / 1.2);
     reheat(0.15);
     forceRender((n) => n + 1);
   };
 
   const handleResetView = () => {
-    zoomRef.current = 1;
-    panRef.current = { x: 0, y: 0 };
+    autoFitRef.current = true;
     reheat(0.5);
     forceRender((n) => n + 1);
   };
@@ -630,6 +694,7 @@ export function ObsidianGraph() {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onPointerLeave={handlePointerLeave}
       />
 
       {/* HUD Controls */}
@@ -656,12 +721,20 @@ export function ObsidianGraph() {
       {selectedNode && (
         <div className="obsidian-node-card">
           <div className="node-card-header">
-            {APP_LOGOS[selectedNode.id] && (
-              <div className="node-card-thumb-wrap">
+            {selectedNode.id === 'sreesaran' ? (
+              <div className="node-card-thumb-wrap node-card-thumb-root">
+                <User size={22} aria-hidden="true" />
+              </div>
+            ) : APP_LOGOS[selectedNode.id] && (
+              <div
+                className="node-card-thumb-wrap"
+                style={APP_LOGO_FIT[selectedNode.id] && { backgroundColor: APP_LOGO_FIT[selectedNode.id].bg }}
+              >
                 <img
                   src={APP_LOGOS[selectedNode.id]}
                   alt={selectedNode.label}
                   className="node-card-thumb-img"
+                  style={APP_LOGO_FIT[selectedNode.id] && { transform: `scale(${APP_LOGO_FIT[selectedNode.id].zoom})` }}
                 />
               </div>
             )}
@@ -672,7 +745,7 @@ export function ObsidianGraph() {
             <button
               type="button"
               className="node-card-close"
-              onClick={() => setSelectedNode(null)}
+              onClick={() => setSelectedId(null)}
               aria-label="Close details"
             >
               <X size={14} />

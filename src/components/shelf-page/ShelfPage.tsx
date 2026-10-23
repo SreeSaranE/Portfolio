@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Network, List } from 'lucide-react';
 import ObsidianGraph from './ObsidianGraph';
-import { APP_LOGOS, MOBILE_TOOLS, LAP_TOOLS, DOCKER_TOOLS } from './shelfData';
+import { APP_LOGOS, APP_LOGO_FIT, MOBILE_TOOLS, LAP_TOOLS, DOCKER_TOOLS } from './shelfData';
 import './ShelfPage.css';
 
 function ShelfPage() {
@@ -67,11 +67,15 @@ function ShelfPage() {
                   >
                     <div className="shelf-item-left">
                       {APP_LOGOS[item.id] && (
-                        <div className="shelf-list-icon-wrap">
+                        <div
+                          className="shelf-list-icon-wrap"
+                          style={APP_LOGO_FIT[item.id] && { backgroundColor: APP_LOGO_FIT[item.id].bg }}
+                        >
                           <img
                             src={APP_LOGOS[item.id]}
                             alt={item.name}
                             className="shelf-list-app-icon"
+                            style={APP_LOGO_FIT[item.id] && { transform: `scale(${APP_LOGO_FIT[item.id].zoom})` }}
                           />
                         </div>
                       )}
@@ -86,11 +90,15 @@ function ShelfPage() {
                   <div key={item.id} className="shelf-simple-row static">
                     <div className="shelf-item-left">
                       {APP_LOGOS[item.id] && (
-                        <div className="shelf-list-icon-wrap">
+                        <div
+                          className="shelf-list-icon-wrap"
+                          style={APP_LOGO_FIT[item.id] && { backgroundColor: APP_LOGO_FIT[item.id].bg }}
+                        >
                           <img
                             src={APP_LOGOS[item.id]}
                             alt={item.name}
                             className="shelf-list-app-icon"
+                            style={APP_LOGO_FIT[item.id] && { transform: `scale(${APP_LOGO_FIT[item.id].zoom})` }}
                           />
                         </div>
                       )}
@@ -118,11 +126,15 @@ function ShelfPage() {
                   >
                     <div className="shelf-item-left">
                       {APP_LOGOS[item.id] && (
-                        <div className="shelf-list-icon-wrap">
+                        <div
+                          className="shelf-list-icon-wrap"
+                          style={APP_LOGO_FIT[item.id] && { backgroundColor: APP_LOGO_FIT[item.id].bg }}
+                        >
                           <img
                             src={APP_LOGOS[item.id]}
                             alt={item.name}
                             className="shelf-list-app-icon"
+                            style={APP_LOGO_FIT[item.id] && { transform: `scale(${APP_LOGO_FIT[item.id].zoom})` }}
                           />
                         </div>
                       )}
@@ -137,11 +149,15 @@ function ShelfPage() {
                   <div key={item.id} className="shelf-simple-row static">
                     <div className="shelf-item-left">
                       {APP_LOGOS[item.id] && (
-                        <div className="shelf-list-icon-wrap">
+                        <div
+                          className="shelf-list-icon-wrap"
+                          style={APP_LOGO_FIT[item.id] && { backgroundColor: APP_LOGO_FIT[item.id].bg }}
+                        >
                           <img
                             src={APP_LOGOS[item.id]}
                             alt={item.name}
                             className="shelf-list-app-icon"
+                            style={APP_LOGO_FIT[item.id] && { transform: `scale(${APP_LOGO_FIT[item.id].zoom})` }}
                           />
                         </div>
                       )}
@@ -169,11 +185,15 @@ function ShelfPage() {
                   >
                     <div className="shelf-item-left">
                       {APP_LOGOS[item.id] && (
-                        <div className="shelf-list-icon-wrap">
+                        <div
+                          className="shelf-list-icon-wrap"
+                          style={APP_LOGO_FIT[item.id] && { backgroundColor: APP_LOGO_FIT[item.id].bg }}
+                        >
                           <img
                             src={APP_LOGOS[item.id]}
                             alt={item.name}
                             className="shelf-list-app-icon"
+                            style={APP_LOGO_FIT[item.id] && { transform: `scale(${APP_LOGO_FIT[item.id].zoom})` }}
                           />
                         </div>
                       )}
@@ -188,11 +208,15 @@ function ShelfPage() {
                   <div key={item.id} className="shelf-simple-row static">
                     <div className="shelf-item-left">
                       {APP_LOGOS[item.id] && (
-                        <div className="shelf-list-icon-wrap">
+                        <div
+                          className="shelf-list-icon-wrap"
+                          style={APP_LOGO_FIT[item.id] && { backgroundColor: APP_LOGO_FIT[item.id].bg }}
+                        >
                           <img
                             src={APP_LOGOS[item.id]}
                             alt={item.name}
                             className="shelf-list-app-icon"
+                            style={APP_LOGO_FIT[item.id] && { transform: `scale(${APP_LOGO_FIT[item.id].zoom})` }}
                           />
                         </div>
                       )}

@@ -34,26 +34,36 @@
   line-height: 1;
 }
 
-.brand-char {
-  display: inline-block;
+/* Both spellings share one grid cell; hovering the brand swaps Latin -> Tamil.
+   The cell keeps the Latin width, so the hover target never shifts. */
+.brand-text {
+  display: inline-grid;
   color: var(--title-color);
-  -webkit-text-stroke: 0px transparent;
-  transition: color 0.15s ease,
-              -webkit-text-stroke 0.15s ease,
-              transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
 }
 
-.brand-char:hover {
-  color: transparent;
-  -webkit-text-stroke: 1.8px var(--title-color);
-  font-size: 50px;
-  transform: translateY(-2px);
+.brand-latin,
+.brand-tamil {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.brand-char-space {
-  display: inline-block;
-  width: 0.32em;
+.brand-tamil {
+  font-family: "Mukta Malar", "Nirmala UI", "Latha", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  opacity: 0;
+  transform: translateY(0.3em);
+}
+
+.header-brand:hover .brand-latin {
+  opacity: 0;
+  transform: translateY(-0.3em);
+}
+
+.header-brand:hover .brand-tamil {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .header-menu-anchor {

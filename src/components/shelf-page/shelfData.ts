@@ -39,6 +39,16 @@ export const APP_LOGOS: Record<string, string> = {
   ollama: ollamaLogo,
 };
 
+/**
+ * Square logos that sit inside round nodes: `bg` is the logo's own background
+ * colour (fills the whole circle) and `zoom` crops away transparent margins.
+ */
+export const APP_LOGO_FIT: Record<string, { bg: string; zoom: number }> = {
+  jellyfin: { bg: '#000c26', zoom: 1 },
+  'paperless-ngx': { bg: '#17541f', zoom: 1 },
+  feeder: { bg: '#199053', zoom: 1.2 },
+};
+
 export interface NodeDef {
   id: string;
   name: string;

@@ -61,17 +61,10 @@ function NavigationBar() {
         aria-label="Sreesaran E - Home"
       >
         <span className="brand-text">
-          {'SREESARAN E'.split('').map((char, index) =>
-            char === ' ' ? (
-              <span key={index} className="brand-char-space">
-                &nbsp;
-              </span>
-            ) : (
-              <span key={index} className="brand-char">
-                {char}
-              </span>
-            )
-          )}
+          <span className="brand-latin">SREESARAN E</span>
+          <span className="brand-tamil" lang="ta" aria-hidden="true">
+            ஸ்ரீசரண் இ
+          </span>
         </span>
       </Link>
 
