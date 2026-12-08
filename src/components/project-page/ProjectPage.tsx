@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
-import feedmeImg from '../../assets/feedme.png';
-import tubemeImg from '../../assets/tubeme.png';
-import articalizeImg from '../../assets/articalize.png';
+import feedmeImg from '../../assets/feedme.webp';
+import tubemeImg from '../../assets/tubeme.webp';
+import articalizeImg from '../../assets/articalize.webp';
 import './ProjectPage.css';
 
 interface Project {
@@ -70,11 +70,14 @@ function ProjectPage() {
               className="more-project-item"
               role="listitem"
             >
-              {/* Title Column */}
-              <h2 className="mp-title">
-                <span className="mp-number">{project.number}.</span>
-                {project.title}
-              </h2>
+              {/* Title & Description Column */}
+              <div className="mp-info">
+                <h2 className="mp-title">
+                  <span className="mp-number">{project.number}.</span>
+                  {project.title}
+                </h2>
+                <p className="mp-desc">{project.description}</p>
+              </div>
 
               {/* Tags Column */}
               <div className="mp-tags">

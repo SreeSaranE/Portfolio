@@ -28,7 +28,7 @@
 .more-project-item {
   position: relative;
   display: grid;
-  grid-template-columns: 4fr 5fr 1fr;
+  grid-template-columns: 5fr 4fr 1fr;
   align-items: center;
   padding: 1.8rem 1rem;
   background-color: transparent;
@@ -63,6 +63,22 @@
   color: var(--title-color);
   transform: translateX(4px);
   opacity: 0.75;
+}
+
+.mp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-right: 1.5rem;
+}
+
+.mp-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--body-color);
+  max-width: 52ch;
+  margin: 0;
+  transition: color 0.35s ease;
 }
 
 .mp-number {
@@ -124,7 +140,7 @@
   pointer-events: none;
   transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 25;
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
 }
 
 .more-project-item:hover .mp-preview-floating {
@@ -156,8 +172,8 @@
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-areas:
-      "title arrow"
-      "tags  tags";
+      "info arrow"
+      "tags tags";
     gap: 0.75rem 1rem;
     padding: 1.35rem 0;
     align-items: center;
@@ -167,10 +183,18 @@
     background-color: var(--bg-hover);
   }
 
+  .mp-info {
+    grid-area: info;
+    padding-right: 0;
+  }
+
   .mp-title {
-    grid-area: title;
     font-size: clamp(1.2rem, 5vw, 1.45rem);
     gap: 8px;
+  }
+
+  .mp-desc {
+    font-size: 0.84rem;
   }
 
   .more-project-item:hover .mp-title {
@@ -183,7 +207,8 @@
 
   .mp-arrow {
     grid-area: arrow;
-    align-self: center;
+    align-self: start;
+    padding-top: 0.25rem;
     padding-left: 0.5rem;
   }
 
