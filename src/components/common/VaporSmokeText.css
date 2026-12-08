@@ -1,0 +1,54 @@
+/* ==========================================================================
+   VaporSmokeText — Per-character blur/spring vapor dissolve & reveal
+   ========================================================================== */
+
+.vapor-smoke-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  user-select: none;
+}
+
+.vapor-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.vapor-space {
+  display: inline-block;
+}
+
+.vapor-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(-20px) scale(1.2) rotate(calc(var(--char-rot, 0deg) * -1));
+  will-change: transform, opacity, filter;
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--char-i, 0) * 28ms);
+}
+
+.vapor-smoke-text.is-visible .vapor-char {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1) rotate(0deg);
+  transition:
+    opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 750ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--char-i, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vapor-char,
+  .vapor-smoke-text.is-visible .vapor-char {
+    filter: none;
+    transform: none;
+    transition: opacity 250ms ease;
+    transition-delay: 0ms;
+  }
+}

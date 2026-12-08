@@ -1,11 +1,22 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import NavigationBar from './components/navigation/NavigationBar';
 import Footer from './components/footer/Footer';
 import HomePage from './components/home-page/HomePage';
-import ProjectPage from './components/project-page/ProjectPage';
-import ShelfPage from './components/shelf-page/ShelfPage';
-import { ThemeProvider } from './context/ThemeContext';
+import IntroSplash from './components/onboarding/IntroSplash';
+
+const ProjectPage = lazy(() => import('./components/project-page/ProjectPage'));
+const ShelfPage = lazy(() => import('./components/shelf-page/ShelfPage'));
+
+const INTRO_STORAGE_KEY = 'portfolio-intro-seen';
+
+function shouldShowIntro(): boolean {
+  try {
+    return sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1';
+  } catch {
+    return true;
+  }
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -18,13 +29,36 @@ function ScrollToTop() {
 }
 
 function App() {
+  const [showIntro, setShowIntro] = useState<boolean>(shouldShowIntro);
+  const [siteRevealed, setSiteRevealed] = useState<boolean>(() => !shouldShowIntro());
+
+  const handleReveal = useCallback(() => {
+    setSiteRevealed(true);
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    try {
+      sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
+    } catch {
+      // ignore storage errors
+    }
+    setSiteRevealed(true);
+    setShowIntro(false);
+  }, []);
+
   return (
     <BrowserRouter>
-      <ThemeProvider>
-        <ScrollToTop />
-        <div className="site-frame">
-          <NavigationBar />
-          <main className="site-main">
+      <ScrollToTop />
+      {showIntro && (
+        <IntroSplash onReveal={handleReveal} onComplete={handleIntroComplete} />
+      )}
+      <div
+        className={`site-frame ${siteRevealed ? 'is-revealed' : 'is-hidden'}`}
+        aria-hidden={!siteRevealed}
+      >
+        <NavigationBar />
+        <main className="site-main">
+          <Suspense fallback={null}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/works" element={<ProjectPage />} />
@@ -32,10 +66,10 @@ function App() {
               <Route path="/shelf" element={<ShelfPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-          </main>
-          <Footer />
-        </div>
-      </ThemeProvider>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
