@@ -1,8 +1,31 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ExternalLink, Plus, Minus, RotateCcw, X, Info, User } from 'lucide-react';
-import { useTheme } from '../../context/useTheme';
 import { APP_LOGOS, APP_LOGO_FIT, NODE_DEFS, EDGES, type NodeDef, type Edge } from './shelfData';
 import './ObsidianGraph.css';
+
+interface CanvasTheme {
+  bg: string;
+  titleColor: string;
+  borderColor: string;
+  isDarkText: boolean;
+}
+
+function getSystemCanvasTheme(isDark: boolean): CanvasTheme {
+  if (isDark) {
+    return {
+      bg: '#09090b',
+      titleColor: '#fafafa',
+      borderColor: '#3f3f46',
+      isDarkText: false,
+    };
+  }
+  return {
+    bg: '#ffffff',
+    titleColor: '#09090b',
+    borderColor: '#d4d4d8',
+    isDarkText: true,
+  };
+}
 
 /* ─── Data Types ──────────────────────────────────────────────────────── */
 
@@ -17,9 +40,9 @@ interface SimNode extends NodeDef {
 /* ─── Helpers ─────────────────────────────────────────────────────────── */
 
 function nodeRadius(group: string): number {
-  if (group === 'root') return 26;
-  if (group === 'hub') return 22;
-  return 18;
+  if (group === 'root') return 32;
+  if (group === 'hub') return 26;
+  return 22;
 }
 
 /** Build adjacency list for quick neighbor lookup */
@@ -39,15 +62,16 @@ const DEF_MAP = new Map(NODE_DEFS.map((d) => [d.id, d]));
 
 /* ─── Physics Constants ───────────────────────────────────────────────── */
 
-const REPULSION_STRENGTH = 420;
-const SPRING_LENGTH_ROOT_HUB = 120;
-const SPRING_LENGTH_HUB_LEAF = 85;
+const REPULSION_STRENGTH = 360;
+const SPRING_LENGTH_ROOT_HUB = 100;
+const SPRING_LENGTH_HUB_HUB = 85;
+const SPRING_LENGTH_HUB_LEAF = 70;
 const SPRING_STIFFNESS = 0.055;
 const CENTER_GRAVITY = 0.012;
 const VELOCITY_DECAY = 0.82;
 const ALPHA_DECAY = 0.988;
 const ALPHA_MIN = 0.001;
-const COLLISION_PADDING = 14;
+const COLLISION_PADDING = 10;
 
 /**
  * Create initial node positions from the parent/child tree: the root sits at
@@ -75,7 +99,9 @@ function createNodes(w: number, h: number): SimNode[] {
       const angle = isRoot
         ? Math.PI + (i / n) * arc
         : outward + (n === 1 ? 0 : (i / (n - 1) - 0.5) * arc);
-      const r = isRoot ? SPRING_LENGTH_ROOT_HUB : SPRING_LENGTH_HUB_LEAF + (i % 2 === 0 ? 10 : -10);
+      const r = isRoot
+        ? SPRING_LENGTH_ROOT_HUB
+        : (kid.group === 'hub' ? SPRING_LENGTH_HUB_HUB : SPRING_LENGTH_HUB_LEAF + (i % 2 === 0 ? 6 : -6));
       place(kid, x + Math.cos(angle) * r, y + Math.sin(angle) * r, angle);
     });
   };
@@ -90,11 +116,104 @@ function createNodes(w: number, h: number): SimNode[] {
   });
 }
 
+function stepSimulation(
+  nodes: SimNode[],
+  alpha: number,
+  cx: number,
+  cy: number,
+  dragNodeId: string | null,
+): number {
+  if (alpha < ALPHA_MIN) return alpha;
+
+  const nodeMap = new Map<string, SimNode>();
+  for (const n of nodes) nodeMap.set(n.id, n);
+
+  // 1) Many-body repulsion (all pairs)
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i];
+      const b = nodes[j];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist2 = dx * dx + dy * dy || 1;
+      const dist = Math.sqrt(dist2);
+
+      const force = (REPULSION_STRENGTH * alpha) / dist;
+      const fx = (dx / dist) * force;
+      const fy = (dy / dist) * force;
+
+      a.vx -= fx;
+      a.vy -= fy;
+      b.vx += fx;
+      b.vy += fy;
+
+      // Collision: push apart if overlapping
+      const minDist = a.radius + b.radius + COLLISION_PADDING;
+      if (dist < minDist) {
+        const push = ((minDist - dist) / dist) * 0.5 * alpha;
+        const px = dx * push;
+        const py = dy * push;
+        a.x -= px;
+        a.y -= py;
+        b.x += px;
+        b.y += py;
+      }
+    }
+  }
+
+  // 2) Spring (link) forces — pull connected nodes toward target distance
+  for (const edge of EDGES) {
+    const a = nodeMap.get(edge.source);
+    const b = nodeMap.get(edge.target);
+    if (!a || !b) continue;
+
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+
+    const isRootHub = a.group === 'root' || b.group === 'root';
+    const isHubHub = a.group === 'hub' && b.group === 'hub';
+    const targetDist = isRootHub
+      ? SPRING_LENGTH_ROOT_HUB
+      : (isHubHub ? SPRING_LENGTH_HUB_HUB : SPRING_LENGTH_HUB_LEAF);
+    const displacement = dist - targetDist;
+    const force = displacement * SPRING_STIFFNESS * alpha;
+
+    const fx = (dx / dist) * force;
+    const fy = (dy / dist) * force;
+
+    a.vx += fx;
+    a.vy += fy;
+    b.vx -= fx;
+    b.vy -= fy;
+  }
+
+  // 3) Center gravity — gently pull everything toward center
+  for (const node of nodes) {
+    node.vx += (cx - node.x) * CENTER_GRAVITY * alpha;
+    node.vy += (cy - node.y) * CENTER_GRAVITY * alpha;
+  }
+
+  // 4) Integrate velocity, apply friction
+  for (const node of nodes) {
+    if (node.id === dragNodeId) {
+      node.vx = 0;
+      node.vy = 0;
+      continue;
+    }
+    node.vx *= VELOCITY_DECAY;
+    node.vy *= VELOCITY_DECAY;
+    node.x += node.vx;
+    node.y += node.vy;
+  }
+
+  // 5) Alpha decay
+  return alpha * ALPHA_DECAY;
+}
+
 /* ─── Component ───────────────────────────────────────────────────────── */
 
 export function ObsidianGraph() {
-  const { currentTheme } = useTheme();
-
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -102,7 +221,12 @@ export function ObsidianGraph() {
   const nodesRef = useRef<SimNode[]>([]);
   const alphaRef = useRef(1);
   const wakeRef = useRef<() => void>(() => {});
-  const themeRef = useRef(currentTheme);
+  const themeRef = useRef<CanvasTheme>(
+    getSystemCanvasTheme(
+      typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches,
+    ),
+  );
 
   // Preloaded image map
   const imageMapRef = useRef<Map<string, HTMLImageElement>>(new Map());
@@ -124,7 +248,6 @@ export function ObsidianGraph() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selectedNode = selectedId ? DEF_MAP.get(selectedId) ?? null : null;
   const [isHovering, setIsHovering] = useState(false);
-  const [, forceRender] = useState(0);
 
   // Preload app icon images (redraw once each one arrives)
   useEffect(() => {
@@ -138,11 +261,18 @@ export function ObsidianGraph() {
     imageMapRef.current = map;
   }, []);
 
-  // Keep theme ref in sync and redraw
+  // Keep canvas theme synced with system prefers-color-scheme
   useEffect(() => {
-    themeRef.current = currentTheme;
-    wakeRef.current();
-  }, [currentTheme]);
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const sync = (isDark: boolean) => {
+      themeRef.current = getSystemCanvasTheme(isDark);
+      wakeRef.current();
+    };
+    sync(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => sync(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   /** Ease zoom/pan toward a view that frames every node */
   const fitView = useCallback((ease = 0.12) => {
@@ -179,97 +309,6 @@ export function ObsidianGraph() {
   const reheat = useCallback((energy = 0.5) => {
     alphaRef.current = Math.max(alphaRef.current, energy);
     wakeRef.current();
-  }, []);
-
-  /* ─── Force simulation tick ──────────────────────────────────────────── */
-
-  const tick = useCallback((cx: number, cy: number) => {
-    const nodes = nodesRef.current;
-    const alpha = alphaRef.current;
-    if (alpha < ALPHA_MIN) return;
-
-    const nodeMap = new Map<string, SimNode>();
-    for (const n of nodes) nodeMap.set(n.id, n);
-
-    // 1) Many-body repulsion (all pairs)
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i];
-        const b = nodes[j];
-        let dx = b.x - a.x;
-        let dy = b.y - a.y;
-        const dist2 = dx * dx + dy * dy || 1;
-        const dist = Math.sqrt(dist2);
-
-        const force = (REPULSION_STRENGTH * alpha) / dist;
-        const fx = (dx / dist) * force;
-        const fy = (dy / dist) * force;
-
-        a.vx -= fx;
-        a.vy -= fy;
-        b.vx += fx;
-        b.vy += fy;
-
-        // Collision: push apart if overlapping
-        const minDist = a.radius + b.radius + COLLISION_PADDING;
-        if (dist < minDist) {
-          const push = ((minDist - dist) / dist) * 0.5 * alpha;
-          const px = dx * push;
-          const py = dy * push;
-          a.x -= px;
-          a.y -= py;
-          b.x += px;
-          b.y += py;
-        }
-      }
-    }
-
-    // 2) Spring (link) forces — pull connected nodes toward target distance
-    for (const edge of EDGES) {
-      const a = nodeMap.get(edge.source);
-      const b = nodeMap.get(edge.target);
-      if (!a || !b) continue;
-
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-
-      const isRootHub = a.group === 'root' || b.group === 'root';
-      const isHubHub = a.group === 'hub' && b.group === 'hub';
-      const targetDist = isRootHub ? SPRING_LENGTH_ROOT_HUB : (isHubHub ? 100 : SPRING_LENGTH_HUB_LEAF);
-      const displacement = dist - targetDist;
-      const force = displacement * SPRING_STIFFNESS * alpha;
-
-      const fx = (dx / dist) * force;
-      const fy = (dy / dist) * force;
-
-      a.vx += fx;
-      a.vy += fy;
-      b.vx -= fx;
-      b.vy -= fy;
-    }
-
-    // 3) Center gravity — gently pull everything toward center
-    for (const node of nodes) {
-      node.vx += (cx - node.x) * CENTER_GRAVITY * alpha;
-      node.vy += (cy - node.y) * CENTER_GRAVITY * alpha;
-    }
-
-    // 4) Integrate velocity, apply friction
-    for (const node of nodes) {
-      if (node.id === dragNodeIdRef.current) {
-        node.vx = 0;
-        node.vy = 0;
-        continue;
-      }
-      node.vx *= VELOCITY_DECAY;
-      node.vy *= VELOCITY_DECAY;
-      node.x += node.vx;
-      node.y += node.vy;
-    }
-
-    // 5) Alpha decay
-    alphaRef.current *= ALPHA_DECAY;
   }, []);
 
   /* ─── Canvas drawing ─────────────────────────────────────────────────── */
@@ -446,11 +485,11 @@ export function ObsidianGraph() {
       ctx.textBaseline = 'middle';
 
       if (node.group === 'root') {
-        ctx.font = '700 12.5px Inter, -apple-system, sans-serif';
+        ctx.font = '700 13px Inter, -apple-system, sans-serif';
       } else if (node.group === 'hub') {
-        ctx.font = '600 11.5px Inter, -apple-system, sans-serif';
+        ctx.font = '600 12px Inter, -apple-system, sans-serif';
       } else {
-        ctx.font = '500 10.5px Inter, -apple-system, sans-serif';
+        ctx.font = '500 11px Inter, -apple-system, sans-serif';
       }
 
       // Background pill for legibility
@@ -514,7 +553,13 @@ export function ObsidianGraph() {
       const h = rect.height;
       const dpr = window.devicePixelRatio || 1;
 
-      tick(w / 2, h / 2);
+      alphaRef.current = stepSimulation(
+        nodesRef.current,
+        alphaRef.current,
+        w / 2,
+        h / 2,
+        dragNodeIdRef.current,
+      );
       if (autoFitRef.current) fitView();
       draw(ctx, w, h, dpr);
 
@@ -533,7 +578,7 @@ export function ObsidianGraph() {
       wakeRef.current = () => {};
       observer.disconnect();
     };
-  }, [tick, draw, reheat, fitView]);
+  }, [draw, reheat, fitView]);
 
   /* ─── Non-passive Wheel Listener (Fixes Page Scrolling) ───────────────── */
 
@@ -550,7 +595,6 @@ export function ObsidianGraph() {
       const factor = e.deltaY < 0 ? 1.09 : 0.91;
       zoomRef.current = Math.min(2.5, Math.max(0.4, zoomRef.current * factor));
       reheat(0.12);
-      forceRender((n) => n + 1);
     };
 
     // { passive: false } allows e.preventDefault() to actually prevent page scroll!
@@ -667,20 +711,17 @@ export function ObsidianGraph() {
     autoFitRef.current = false;
     zoomRef.current = Math.min(2.5, zoomRef.current * 1.2);
     reheat(0.15);
-    forceRender((n) => n + 1);
   };
 
   const handleZoomOut = () => {
     autoFitRef.current = false;
     zoomRef.current = Math.max(0.4, zoomRef.current / 1.2);
     reheat(0.15);
-    forceRender((n) => n + 1);
   };
 
   const handleResetView = () => {
     autoFitRef.current = true;
     reheat(0.5);
-    forceRender((n) => n + 1);
   };
 
   /* ─── Render ─────────────────────────────────────────────────────────── */
