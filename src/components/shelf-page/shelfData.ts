@@ -1,25 +1,23 @@
 // App Logos
-import dockerLogo from '../../assets/apps/docker.png';
-import enteLogo from '../../assets/apps/ente.png';
-import feederLogo from '../../assets/apps/feeder.png';
-import foldLogo from '../../assets/apps/fold.png';
-import heliumLogo from '../../assets/apps/helium.png';
-import immichLogo from '../../assets/apps/immich.png';
-import jellyfinLogo from '../../assets/apps/jellyfin.png';
-import lapLogo from '../../assets/apps/lap.png';
-import mobileLogo from '../../assets/apps/mobile.png';
-import n8nLogo from '../../assets/apps/n8n.png';
-import obsidianLogo from '../../assets/apps/obsidian.png';
-import obtainiumLogo from '../../assets/apps/obtainium.png';
-import ollamaLogo from '../../assets/apps/ollama.png';
-import paperlessLogo from '../../assets/apps/paperless.png';
-import protonLogo from '../../assets/apps/proton.png';
-import sealLogo from '../../assets/apps/seal.png';
-import sreesaranLogo from '../../assets/apps/sreesaran.png';
-import syncthingLogo from '../../assets/apps/syncthing.png';
+import dockerLogo from '../../assets/apps/docker.webp';
+import enteLogo from '../../assets/apps/ente.webp';
+import feederLogo from '../../assets/apps/feeder.webp';
+import foldLogo from '../../assets/apps/fold.webp';
+import heliumLogo from '../../assets/apps/helium.webp';
+import immichLogo from '../../assets/apps/immich.webp';
+import jellyfinLogo from '../../assets/apps/jellyfin.webp';
+import lapLogo from '../../assets/apps/lap.webp';
+import mobileLogo from '../../assets/apps/mobile.webp';
+import n8nLogo from '../../assets/apps/n8n.webp';
+import obsidianLogo from '../../assets/apps/obsidian.webp';
+import obtainiumLogo from '../../assets/apps/obtainium.webp';
+import ollamaLogo from '../../assets/apps/ollama.webp';
+import paperlessLogo from '../../assets/apps/paperless.webp';
+import protonLogo from '../../assets/apps/proton.webp';
+import sealLogo from '../../assets/apps/seal.webp';
+import syncthingLogo from '../../assets/apps/syncthing.webp';
 
 export const APP_LOGOS: Record<string, string> = {
-  sreesaran: sreesaranLogo,
   mobile: mobileLogo,
   lap: lapLogo,
   docker: dockerLogo,
