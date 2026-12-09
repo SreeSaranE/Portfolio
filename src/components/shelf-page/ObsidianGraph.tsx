@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ExternalLink, Plus, Minus, RotateCcw, X, Info, User } from 'lucide-react';
-import { APP_LOGOS, APP_LOGO_FIT, NODE_DEFS, EDGES, type NodeDef, type Edge } from './shelfData';
+import { APP_LOGOS, APP_LOGO_FIT, NODE_DEFS, EDGES } from './shelfData';
+import type { NodeDef, Edge } from './shelfData';
 import './ObsidianGraph.css';
 
 interface CanvasTheme {

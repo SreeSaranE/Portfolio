@@ -2,12 +2,8 @@ import { useState } from 'react';
 import { Network, List } from 'lucide-react';
 import ObsidianGraph from './ObsidianGraph';
 import ExpandableShelfList from './ExpandableShelfList';
-import {
-  MOBILE_TOOLS,
-  LAP_TOOLS,
-  DOCKER_TOOLS,
-  type NodeDef,
-} from './shelfData';
+import { MOBILE_TOOLS, LAP_TOOLS, DOCKER_TOOLS } from './shelfData';
+import type { NodeDef } from './shelfData';
 import './ShelfPage.css';
 
 const SHELF_SECTIONS: { title: string; items: NodeDef[] }[] = [

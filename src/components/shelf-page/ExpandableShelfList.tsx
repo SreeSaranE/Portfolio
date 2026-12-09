@@ -7,7 +7,8 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, X } from 'lucide-react';
-import { APP_LOGOS, APP_LOGO_FIT, type NodeDef } from './shelfData';
+import { APP_LOGOS, APP_LOGO_FIT } from './shelfData';
+import type { NodeDef } from './shelfData';
 import './ExpandableShelfList.css';
 
 interface ShelfSection {

@@ -11,7 +11,6 @@ export default defineConfig({
     'typescript/no-non-null-assertion': 'off',
     'typescript/array-type': 'off',
     'quality/no-known-value-widening': 'off',
-    'import/consistent-type-specifier-style': 'off',
     curly: 'off',
     '@nkzw/no-instanceof': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
