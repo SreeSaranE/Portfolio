@@ -47,7 +47,7 @@ function nodeRadius(group: string): number {
 }
 
 /** Build adjacency list for quick neighbor lookup */
-function buildAdjacency(edges: Edge[]): Map<string, Set<string>> {
+function buildAdjacency(edges: Array<Edge>): Map<string, Set<string>> {
   const adj = new Map<string, Set<string>>();
   for (const e of edges) {
     if (!adj.has(e.source)) adj.set(e.source, new Set());
@@ -79,8 +79,8 @@ const COLLISION_PADDING = 10;
  * the center, its children are spread evenly around it, and every other node's
  * children fan out in an arc pointing away from its own parent.
  */
-function createNodes(w: number, h: number): SimNode[] {
-  const children = new Map<string, NodeDef[]>();
+function createNodes(w: number, h: number): Array<SimNode> {
+  const children = new Map<string, Array<NodeDef>>();
   for (const def of NODE_DEFS) {
     if (!def.parent) continue;
     if (!children.has(def.parent)) children.set(def.parent, []);
@@ -118,7 +118,7 @@ function createNodes(w: number, h: number): SimNode[] {
 }
 
 function stepSimulation(
-  nodes: SimNode[],
+  nodes: Array<SimNode>,
   alpha: number,
   cx: number,
   cy: number,
@@ -219,7 +219,7 @@ export function ObsidianGraph() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Simulation state
-  const nodesRef = useRef<SimNode[]>([]);
+  const nodesRef = useRef<Array<SimNode>>([]);
   const alphaRef = useRef(1);
   const wakeRef = useRef<() => void>(() => {});
   const themeRef = useRef<CanvasTheme>(

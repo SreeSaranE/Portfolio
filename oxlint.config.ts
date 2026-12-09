@@ -9,7 +9,6 @@ export default defineConfig({
     'react/rules-of-hooks': 'error',
     'react/only-export-components': ['warn', { allowConstantExport: true }],
     'typescript/no-non-null-assertion': 'off',
-    'typescript/array-type': 'off',
     'quality/no-known-value-widening': 'off',
     curly: 'off',
     '@nkzw/no-instanceof': 'off',

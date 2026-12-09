@@ -13,11 +13,11 @@ import './ExpandableShelfList.css';
 
 interface ShelfSection {
   title: string;
-  items: NodeDef[];
+  items: Array<NodeDef>;
 }
 
 interface ExpandableShelfListProps {
-  sections: ShelfSection[];
+  sections: Array<ShelfSection>;
 }
 
 function parentLabel(parent?: string): string {

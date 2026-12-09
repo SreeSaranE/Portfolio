@@ -14,13 +14,13 @@ interface Project {
   title: string;
   category: string;
   description: string;
-  tags: string[];
+  tags: Array<string>;
   githubUrl: string;
   image?: string;
   images?: [string, string, string];
 }
 
-const PROJECTS: Project[] = [
+const PROJECTS: Array<Project> = [
   {
     number: '01',
     title: 'FeedMe',

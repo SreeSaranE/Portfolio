@@ -64,7 +64,7 @@ export interface Edge {
   target: string;
 }
 
-export const NODE_DEFS: NodeDef[] = [
+export const NODE_DEFS: Array<NodeDef> = [
   // ── Root ──
   {
     id: 'sreesaran',
@@ -270,7 +270,7 @@ export const NODE_DEFS: NodeDef[] = [
   },
 ];
 
-export const EDGES: Edge[] = [
+export const EDGES: Array<Edge> = [
   // Root -> Hubs
   { source: 'sreesaran', target: 'mobile' },
   { source: 'sreesaran', target: 'lap' },
