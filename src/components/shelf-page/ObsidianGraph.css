@@ -5,7 +5,7 @@
 .obsidian-graph-wrapper {
   position: relative;
   width: 100%;
-  height: clamp(520px, 72vh, 740px);
+  height: clamp(460px, 68dvh, 740px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   overflow: hidden;
@@ -45,6 +45,7 @@
 }
 
 .obsidian-hud-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -62,10 +63,14 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.obsidian-hud-btn:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--title-secondary);
-  transform: scale(1.06);
+.obsidian-hud-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 .obsidian-hud-btn:active {
@@ -208,11 +213,12 @@
 }
 
 .node-card-close {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 4px;
   background: transparent;
   border: none;
@@ -220,12 +226,23 @@
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 120ms ease-out;
 }
 
-.node-card-close:hover {
+.node-card-close::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.node-card-close:active {
   color: var(--title-color);
   background-color: var(--bg-hover);
+  transform: scale(0.94);
 }
 
 .node-card-desc {
@@ -239,6 +256,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   padding-top: 0.65rem;
   border-top: 1px solid var(--border-light);
@@ -266,8 +284,37 @@
   transition: opacity 0.2s ease;
 }
 
-.node-card-link:hover {
-  opacity: 0.7;
+.node-card-link:active {
+  opacity: 0.65;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .obsidian-hud-btn:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--title-secondary);
+    transform: scale(1.06);
+  }
+
+  .node-card-close:hover {
+    color: var(--title-color);
+    background-color: var(--bg-hover);
+  }
+
+  .node-card-link:hover {
+    opacity: 0.7;
+  }
+}
+
+@media (pointer: coarse) {
+  .obsidian-hud-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .node-card-close {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 /* Drag / Navigation Hint */
@@ -293,7 +340,7 @@
 
 @media (max-width: 640px) {
   .obsidian-graph-wrapper {
-    height: 480px;
+    height: clamp(360px, 62dvh, 500px);
   }
 
   .obsidian-graph-legend {
@@ -310,5 +357,15 @@
     bottom: 0.75rem;
     width: auto;
     max-width: none;
+    max-height: calc(100% - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+}
+
+@media (max-height: 500px) {
+  .obsidian-graph-wrapper {
+    height: clamp(280px, 72dvh, 420px);
   }
 }
