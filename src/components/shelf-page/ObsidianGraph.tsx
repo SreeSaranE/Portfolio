@@ -50,10 +50,19 @@ function nodeRadius(group: string): number {
 function buildAdjacency(edges: Array<Edge>): Map<string, Set<string>> {
   const adj = new Map<string, Set<string>>();
   for (const e of edges) {
-    if (!adj.has(e.source)) {adj.set(e.source, new Set());}
-    if (!adj.has(e.target)) {adj.set(e.target, new Set());}
-    adj.get(e.source)!.add(e.target);
-    adj.get(e.target)!.add(e.source);
+    let sourceSet = adj.get(e.source);
+    if (!sourceSet) {
+      sourceSet = new Set();
+      adj.set(e.source, sourceSet);
+    }
+    sourceSet.add(e.target);
+
+    let targetSet = adj.get(e.target);
+    if (!targetSet) {
+      targetSet = new Set();
+      adj.set(e.target, targetSet);
+    }
+    targetSet.add(e.source);
   }
   return adj;
 }
@@ -83,8 +92,12 @@ function createNodes(w: number, h: number): Array<SimNode> {
   const children = new Map<string, Array<NodeDef>>();
   for (const def of NODE_DEFS) {
     if (!def.parent) {continue;}
-    if (!children.has(def.parent)) {children.set(def.parent, []);}
-    children.get(def.parent)!.push(def);
+    let list = children.get(def.parent);
+    if (!list) {
+      list = [];
+      children.set(def.parent, list);
+    }
+    list.push(def);
   }
 
   const pos = new Map<string, { x: number; y: number }>();
