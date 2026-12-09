@@ -136,6 +136,7 @@
   display: grid;
   place-items: center;
   padding: 1.25rem;
+  overscroll-behavior: contain;
   background-color: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -174,6 +175,7 @@
   width: min(500px, calc(100vw - 2rem));
   max-height: min(86vh, 620px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
   border-radius: 18px;

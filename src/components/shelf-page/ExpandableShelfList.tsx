@@ -108,20 +108,6 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
   useLayoutEffect(() => {
     if (!activeItem) return;
 
-    const beforeGap = window.innerWidth - document.documentElement.clientWidth;
-    const prevOverflow = document.body.style.overflow;
-    const prevPaddingRight = document.body.style.paddingRight;
-
-    document.body.style.overflow = 'hidden';
-
-    const afterGap = window.innerWidth - document.documentElement.clientWidth;
-    const scrollbarDelta = beforeGap - afterGap;
-    if (scrollbarDelta > 0) {
-      const currentPadding =
-        parseFloat(getComputedStyle(document.body).paddingRight) || 0;
-      document.body.style.paddingRight = `${currentPadding + scrollbarDelta}px`;
-    }
-
     const modalEl = modalRef.current;
     const origin = originRectRef.current;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -149,24 +135,80 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
     }
 
     closeBtnRef.current?.focus();
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPaddingRight;
-    };
   }, [activeItem]);
 
   useEffect(() => {
     if (!activeItem) return;
 
+    const isModalScrollable = (el: HTMLDivElement | null) =>
+      Boolean(el && el.scrollHeight > el.clientHeight);
+
+    const onWheel = (e: WheelEvent) => {
+      const modalEl = modalRef.current;
+      if (
+        modalEl &&
+        e.target instanceof Node &&
+        modalEl.contains(e.target) &&
+        isModalScrollable(modalEl)
+      ) {
+        const canScrollUp = e.deltaY < 0 && modalEl.scrollTop > 0;
+        const canScrollDown =
+          e.deltaY > 0 &&
+          modalEl.scrollTop + modalEl.clientHeight < modalEl.scrollHeight;
+        if (canScrollUp || canScrollDown) {
+          return;
+        }
+      }
+      e.preventDefault();
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const modalEl = modalRef.current;
+      if (
+        !(
+          modalEl &&
+          e.target instanceof Node &&
+          modalEl.contains(e.target) &&
+          isModalScrollable(modalEl)
+        )
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    const scrollKeys = new Set([
+      'ArrowUp',
+      'ArrowDown',
+      'PageUp',
+      'PageDown',
+      'Home',
+      'End',
+      ' ',
+    ]);
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         handleClose();
+        return;
+      }
+
+      if (scrollKeys.has(e.key)) {
+        if (e.key === ' ' && e.target instanceof HTMLButtonElement) {
+          return;
+        }
+        if (!isModalScrollable(modalRef.current)) {
+          e.preventDefault();
+        }
       }
     };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [activeItem, handleClose]);
