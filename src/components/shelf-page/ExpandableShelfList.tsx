@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, X } from 'lucide-react';
-import { APP_LOGOS, APP_LOGO_FIT } from './shelfData';
+import { getAppLogo, getAppLogoFit } from './shelfData';
 import type { NodeDef } from './shelfData';
 import './ExpandableShelfList.css';
 
@@ -214,8 +214,8 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
     };
   }, [activeItem, handleClose]);
 
-  const activeLogo = activeItem ? APP_LOGOS[activeItem.id] : undefined;
-  const activeFit = activeItem ? APP_LOGO_FIT[activeItem.id] : undefined;
+  const activeLogo = activeItem ? getAppLogo(activeItem.id) : undefined;
+  const activeFit = activeItem ? getAppLogoFit(activeItem.id) : undefined;
   const host = activeItem ? formatHost(activeItem.url) : '';
 
   return (
@@ -225,8 +225,8 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
           <h2 className="shelf-section-title">{section.title}</h2>
           <div className="expand-card-list" role="list">
             {section.items.map((item) => {
-              const logo = APP_LOGOS[item.id];
-              const fit = APP_LOGO_FIT[item.id];
+              const logo = getAppLogo(item.id);
+              const fit = getAppLogoFit(item.id);
 
               return (
                 <button

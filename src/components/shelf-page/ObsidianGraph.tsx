@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ExternalLink, Plus, Minus, RotateCcw, X, Info, User } from 'lucide-react';
-import { APP_LOGOS, APP_LOGO_FIT, NODE_DEFS, EDGES } from './shelfData';
+import { APP_LOGOS, getAppLogo, getAppLogoFit, NODE_DEFS, EDGES } from './shelfData';
 import type { NodeDef, Edge } from './shelfData';
 import './ObsidianGraph.css';
 
@@ -423,7 +423,7 @@ export function ObsidianGraph() {
         ctx.globalAlpha = 1;
       }
 
-      const fit = APP_LOGO_FIT[node.id];
+      const fit = getAppLogoFit(node.id);
 
       // Solid background circle: the logo's own colour for square logos, else white
       ctx.beginPath();
@@ -767,16 +767,22 @@ export function ObsidianGraph() {
               <div className="node-card-thumb-wrap node-card-thumb-root">
                 <User size={22} aria-hidden="true" />
               </div>
-            ) : APP_LOGOS[selectedNode.id] && (
+            ) : getAppLogo(selectedNode.id) && (
               <div
                 className="node-card-thumb-wrap"
-                style={APP_LOGO_FIT[selectedNode.id] && { backgroundColor: APP_LOGO_FIT[selectedNode.id].bg }}
+                style={(() => {
+                  const fit = getAppLogoFit(selectedNode.id);
+                  return fit && { backgroundColor: fit.bg };
+                })()}
               >
                 <img
-                  src={APP_LOGOS[selectedNode.id]}
+                  src={getAppLogo(selectedNode.id)}
                   alt={selectedNode.label}
                   className="node-card-thumb-img"
-                  style={APP_LOGO_FIT[selectedNode.id] && { transform: `scale(${APP_LOGO_FIT[selectedNode.id].zoom})` }}
+                  style={(() => {
+                    const fit = getAppLogoFit(selectedNode.id);
+                    return fit && { transform: `scale(${fit.zoom})` };
+                  })()}
                 />
               </div>
             )}
