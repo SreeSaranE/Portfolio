@@ -53,14 +53,17 @@ const PROJECTS: Array<Project> = [
   },
 ];
 
+function isElement(target: EventTarget | null): target is Element {
+  return target !== null && 'nodeType' in target && target.nodeType === Node.ELEMENT_NODE;
+}
+
 function ProjectPage() {
   const [zoomedPetal, setZoomedPetal] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!zoomedPetal) {return;}
-
-    const isElement = (target: EventTarget | null): target is Element =>
-      target !== null && 'nodeType' in target && target.nodeType === Node.ELEMENT_NODE;
+    if (!zoomedPetal) {
+      return;
+    }
 
     const handlePointerDown = (e: PointerEvent) => {
       if (!(isElement(e.target) && e.target.closest('.mp-bloom-petal'))) {

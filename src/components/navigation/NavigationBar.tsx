@@ -3,6 +3,10 @@ import { NavLink } from 'react-router-dom';
 import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import './NavigationBar.css';
 
+function isNode(target: EventTarget | null): target is Node {
+  return target !== null && 'nodeType' in target && typeof target.nodeType === 'number';
+}
+
 function NavigationBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -24,9 +28,6 @@ function NavigationBar() {
 
   // Close menu when clicking anywhere outside of it
   useEffect(() => {
-    const isNode = (target: EventTarget | null): target is Node =>
-      target !== null && 'nodeType' in target && typeof target.nodeType === 'number';
-
     const handleClickOutside = (e: MouseEvent) => {
       if (menuRef.current && (!isNode(e.target) || !menuRef.current.contains(e.target))) {
         setIsMenuOpen(false);
@@ -60,14 +61,11 @@ function NavigationBar() {
           <span className="toggle-line toggle-line-bottom" />
         </button>
 
-        {/* White Menu Plane merged into the page without modal blur */}
         <nav
           className={`olaolu-menu-plane ${isMenuOpen ? 'is-open' : ''}`}
           aria-label="Navigation Menu"
           aria-hidden={!isMenuOpen}
         >
-          {/* Top row with - Works aligned with the toggle button */}
-
           <div className="olaolu-menu-header">
             <NavLink
               to="/"
@@ -98,7 +96,6 @@ function NavigationBar() {
             <div className="olaolu-toggle-spacer" aria-hidden="true" />
           </div>
 
-          {/* Nav links */}
           <div className="olaolu-menu-group">
             <NavLink
               to="/shelf"
