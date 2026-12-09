@@ -10,7 +10,6 @@ export default defineConfig({
     'react/only-export-components': ['warn', { allowConstantExport: true }],
     'typescript/no-non-null-assertion': 'off',
     'quality/no-known-value-widening': 'off',
-    curly: 'off',
     '@nkzw/no-instanceof': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
   },

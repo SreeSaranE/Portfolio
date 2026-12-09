@@ -21,14 +21,14 @@ interface ExpandableShelfListProps {
 }
 
 function parentLabel(parent?: string): string {
-  if (parent === 'mobile') return 'Mobile Ecosystem';
-  if (parent === 'lap') return 'Lap & Workstation';
-  if (parent === 'docker') return 'Docker & Self-Hosted';
+  if (parent === 'mobile') {return 'Mobile Ecosystem';}
+  if (parent === 'lap') {return 'Lap & Workstation';}
+  if (parent === 'docker') {return 'Docker & Self-Hosted';}
   return parent ?? '';
 }
 
 function formatHost(url?: string): string {
-  if (!url) return '';
+  if (!url) {return '';}
   try {
     return new URL(url).hostname.replace(/^www\./, '');
   } catch {
@@ -47,21 +47,21 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
   const closingRef = useRef(false);
 
   const handleOpen = useCallback((item: NodeDef) => {
-    if (closingRef.current) return;
+    if (closingRef.current) {return;}
     originRectRef.current =
       sourceElsRef.current.get(item.id)?.getBoundingClientRect() ?? null;
     setActiveItem(item);
   }, []);
 
   const handleClose = useCallback(() => {
-    if (!activeItem || closingRef.current) return;
+    if (!activeItem || closingRef.current) {return;}
     closingRef.current = true;
     setIsClosing(true);
 
     const closingId = activeItem.id;
     let done = false;
     const finishClose = () => {
-      if (done) return;
+      if (done) {return;}
       done = true;
       setActiveItem(null);
       setIsClosing(false);
@@ -107,7 +107,7 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
   }, [activeItem]);
 
   useLayoutEffect(() => {
-    if (!activeItem) return;
+    if (!activeItem) {return;}
 
     const modalEl = modalRef.current;
     const origin = originRectRef.current;
@@ -139,7 +139,7 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
   }, [activeItem]);
 
   useEffect(() => {
-    if (!activeItem) return;
+    if (!activeItem) {return;}
 
     const isModalScrollable = (el: HTMLDivElement | null) =>
       Boolean(el && el.scrollHeight > el.clientHeight);
@@ -277,7 +277,7 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
           <div
             className={`expand-overlay ${isClosing ? 'is-closing' : ''}`}
             onMouseDown={(e) => {
-              if (e.target === e.currentTarget) handleClose();
+              if (e.target === e.currentTarget) {handleClose();}
             }}
           >
             <div

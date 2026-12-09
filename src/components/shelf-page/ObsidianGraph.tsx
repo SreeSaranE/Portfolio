@@ -41,8 +41,8 @@ interface SimNode extends NodeDef {
 /* ─── Helpers ─────────────────────────────────────────────────────────── */
 
 function nodeRadius(group: string): number {
-  if (group === 'root') return 32;
-  if (group === 'hub') return 26;
+  if (group === 'root') {return 32;}
+  if (group === 'hub') {return 26;}
   return 22;
 }
 
@@ -50,8 +50,8 @@ function nodeRadius(group: string): number {
 function buildAdjacency(edges: Array<Edge>): Map<string, Set<string>> {
   const adj = new Map<string, Set<string>>();
   for (const e of edges) {
-    if (!adj.has(e.source)) adj.set(e.source, new Set());
-    if (!adj.has(e.target)) adj.set(e.target, new Set());
+    if (!adj.has(e.source)) {adj.set(e.source, new Set());}
+    if (!adj.has(e.target)) {adj.set(e.target, new Set());}
     adj.get(e.source)!.add(e.target);
     adj.get(e.target)!.add(e.source);
   }
@@ -82,8 +82,8 @@ const COLLISION_PADDING = 10;
 function createNodes(w: number, h: number): Array<SimNode> {
   const children = new Map<string, Array<NodeDef>>();
   for (const def of NODE_DEFS) {
-    if (!def.parent) continue;
-    if (!children.has(def.parent)) children.set(def.parent, []);
+    if (!def.parent) {continue;}
+    if (!children.has(def.parent)) {children.set(def.parent, []);}
     children.get(def.parent)!.push(def);
   }
 
@@ -124,10 +124,10 @@ function stepSimulation(
   cy: number,
   dragNodeId: string | null,
 ): number {
-  if (alpha < ALPHA_MIN) return alpha;
+  if (alpha < ALPHA_MIN) {return alpha;}
 
   const nodeMap = new Map<string, SimNode>();
-  for (const n of nodes) nodeMap.set(n.id, n);
+  for (const n of nodes) {nodeMap.set(n.id, n);}
 
   // 1) Many-body repulsion (all pairs)
   for (let i = 0; i < nodes.length; i++) {
@@ -166,7 +166,7 @@ function stepSimulation(
   for (const edge of EDGES) {
     const a = nodeMap.get(edge.source);
     const b = nodeMap.get(edge.target);
-    if (!a || !b) continue;
+    if (!a || !b) {continue;}
 
     const dx = b.x - a.x;
     const dy = b.y - a.y;
@@ -279,7 +279,7 @@ export function ObsidianGraph() {
   const fitView = useCallback((ease = 0.12) => {
     const container = containerRef.current;
     const nodes = nodesRef.current;
-    if (!container || nodes.length === 0) return;
+    if (!container || nodes.length === 0) {return;}
 
     const { width: w, height: h } = container.getBoundingClientRect();
     const pad = 36;
@@ -325,7 +325,7 @@ export function ObsidianGraph() {
     const hovNeighbors = hovId ? ADJACENCY.get(hovId) : null;
 
     const nodeMap = new Map<string, SimNode>();
-    for (const n of nodes) nodeMap.set(n.id, n);
+    for (const n of nodes) {nodeMap.set(n.id, n);}
 
     ctx.save();
     ctx.clearRect(0, 0, w * dpr, h * dpr);
@@ -350,14 +350,14 @@ export function ObsidianGraph() {
 
     /** Helper: should a node be dimmed when another is hovered? */
     const isDimmed = (id: string): boolean => {
-      if (!hovId) return false;
-      if (id === hovId) return false;
+      if (!hovId) {return false;}
+      if (id === hovId) {return false;}
       return !hovNeighbors || !hovNeighbors.has(id);
     };
 
     /** Helper: is this edge connected to the hovered node? */
     const isEdgeHighlighted = (e: Edge): boolean => {
-      if (!hovId) return false;
+      if (!hovId) {return false;}
       return e.source === hovId || e.target === hovId;
     };
 
@@ -365,7 +365,7 @@ export function ObsidianGraph() {
     for (const edge of EDGES) {
       const a = nodeMap.get(edge.source);
       const b = nodeMap.get(edge.target);
-      if (!a || !b) continue;
+      if (!a || !b) {continue;}
 
       const highlighted = isEdgeHighlighted(edge);
       const dimmed = hovId !== null && !highlighted;
@@ -518,10 +518,10 @@ export function ObsidianGraph() {
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    if (!container || !canvas) {return;}
 
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {return;}
 
     let rafId = 0;
 
@@ -561,14 +561,14 @@ export function ObsidianGraph() {
         h / 2,
         dragNodeIdRef.current,
       );
-      if (autoFitRef.current) fitView();
+      if (autoFitRef.current) {fitView();}
       draw(ctx, w, h, dpr);
 
-      if (alphaRef.current >= ALPHA_MIN) rafId = requestAnimationFrame(loop);
+      if (alphaRef.current >= ALPHA_MIN) {rafId = requestAnimationFrame(loop);}
     };
 
     const wake = () => {
-      if (!rafId) rafId = requestAnimationFrame(loop);
+      if (!rafId) {rafId = requestAnimationFrame(loop);}
     };
     wakeRef.current = wake;
     wake();
@@ -585,7 +585,7 @@ export function ObsidianGraph() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) {return;}
 
     const onWheel = (e: WheelEvent) => {
       // Prevents the browser from scrolling the entire webpage
@@ -610,7 +610,7 @@ export function ObsidianGraph() {
 
   const clientToWorld = useCallback((clientX: number, clientY: number) => {
     const container = containerRef.current;
-    if (!container) return { x: 0, y: 0 };
+    if (!container) {return { x: 0, y: 0 };}
 
     const rect = container.getBoundingClientRect();
     const cx = rect.width / 2;
@@ -635,7 +635,7 @@ export function ObsidianGraph() {
       const dx = x - n.x;
       const dy = y - n.y;
       const hitR = n.radius + 8;
-      if (dx * dx + dy * dy <= hitR * hitR) return n;
+      if (dx * dx + dy * dy <= hitR * hitR) {return n;}
     }
     return null;
   }, [clientToWorld]);
@@ -693,7 +693,7 @@ export function ObsidianGraph() {
   }, [clientToWorld, hitTest, reheat]);
 
   const handlePointerLeave = useCallback(() => {
-    if (hoveredIdRef.current === null) return;
+    if (hoveredIdRef.current === null) {return;}
     hoveredIdRef.current = null;
     setIsHovering(false);
     reheat(0.15);
