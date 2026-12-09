@@ -33,7 +33,7 @@ function HomePage() {
         </p>
 
         {/* Direct Contact Action */}
-        <div style={{ marginTop: '2.5rem', display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="hero-actions">
           <a
             className="contact-trigger"
             href="mailto:sreesaran1007@gmail.com"

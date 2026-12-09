@@ -8,7 +8,7 @@
   width: 100%;
   max-width: 1760px;
   margin: 0 auto;
-  padding: 2.5rem clamp(1.5rem, 5vw, 4rem) 1.5rem;
+  padding: calc(clamp(1.25rem, 3vw, 2.5rem) + env(safe-area-inset-top, 0px)) max(clamp(1rem, 5vw, 4rem), env(safe-area-inset-right, 0px)) clamp(0.75rem, 2vw, 1.5rem) max(clamp(1rem, 5vw, 4rem), env(safe-area-inset-left, 0px));
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -20,8 +20,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  width: 38px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   box-sizing: border-box;
 }
 
@@ -32,8 +32,8 @@
 .olaolu-toggle-btn {
   position: relative;
   z-index: 1050;
-  width: 38px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   box-sizing: border-box;
   background: transparent;
   border: none;
@@ -41,6 +41,12 @@
   padding: 0;
   display: flex;
   align-items: center;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+
+.olaolu-toggle-btn:active {
+  transform: scale(0.95);
+  opacity: 0.7;
 }
 
 .toggle-line {
@@ -57,17 +63,13 @@
 }
 
 .toggle-line-top {
-  top: 5px;
+  top: 16px;
   width: 24px;
 }
 
 .toggle-line-bottom {
-  top: 17px;
+  top: 26px;
   width: 17px;
-}
-
-.olaolu-toggle-btn:hover .toggle-line-bottom {
-  width: 24px;
 }
 
 /* Morph to symmetrical X; adapts to active monochrome surface */
@@ -76,24 +78,50 @@
 }
 
 .olaolu-toggle-btn.toggle-open .toggle-line-top {
-  top: 11px;
+  top: 21px;
   width: 24px;
   transform: rotate(45deg);
 }
 
 .olaolu-toggle-btn.toggle-open .toggle-line-bottom {
-  top: 11px;
+  top: 21px;
   width: 24px;
   transform: rotate(-45deg);
 }
 
 /* ==========================================================================
-   Menu Plane (Monochrome surface adapting to system theme)
+   Menu Plane (Inverted monochrome surface opposite the system theme)
    ========================================================================== */
+
+.olaolu-menu-plane,
+.olaolu-toggle-btn.toggle-open {
+  --bg-color: #09090b;
+  --bg-surface: #18181b;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --menu-bg: #121215;
+  --title-color: #fafafa;
+  --title-secondary: #a1a1aa;
+  --border-color: #27272a;
+  --border-light: #27272a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .olaolu-menu-plane,
+  .olaolu-toggle-btn.toggle-open {
+    --bg-color: #ffffff;
+    --bg-surface: #f4f4f5;
+    --bg-hover: rgba(0, 0, 0, 0.04);
+    --menu-bg: #ffffff;
+    --title-color: #09090b;
+    --title-secondary: #52525b;
+    --border-color: #e4e4e7;
+    --border-light: #e4e4e7;
+  }
+}
 
 .olaolu-menu-plane {
   position: absolute;
-  top: -12px;
+  top: -24px;
   right: -12px;
   width: 360px;
   max-width: calc(100vw - 2.5rem);
@@ -101,16 +129,24 @@
   border-radius: 0;
   border: 1px solid var(--border-color);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
-  padding: 12px 14px 2rem 2rem;
+  padding: 24px 14px 2rem 2rem;
   z-index: 1040;
   transform-origin: 100% 0;
   transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.25s;
+              visibility 0.25s,
+              background-color 0.35s ease,
+              border-color 0.35s ease;
   opacity: 0;
   visibility: hidden;
   transform: scale(0.92);
   pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .olaolu-menu-plane {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  }
 }
 
 .olaolu-menu-plane.is-open {
@@ -124,13 +160,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 28px;
-  margin-bottom: 0.85rem;
+  height: 44px;
+  margin-bottom: 0.65rem;
 }
 
 .olaolu-toggle-spacer {
-  width: 38px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
 }
 
@@ -146,12 +182,12 @@
   font-weight: 500;
   color: var(--title-color);
   letter-spacing: -0.015em;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.25s ease;
 }
 
-.olaolu-menu-link:hover {
-  opacity: 0.6;
-  transform: translateX(4px);
+.olaolu-menu-link:active {
+  opacity: 0.65;
+  transform: scale(0.98);
 }
 
 .olaolu-menu-link.active {
@@ -163,7 +199,8 @@
   width: 100%;
   height: 1px;
   background-color: var(--border-light);
-  margin: 1.75rem 0 1.5rem;
+  margin: 1.15rem 0 1.35rem;
+  transition: background-color 0.25s ease;
 }
 
 .olaolu-menu-email-wrap {
@@ -171,37 +208,42 @@
 }
 
 .olaolu-menu-email {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 0.96rem;
   font-weight: 500;
   color: var(--title-color);
   letter-spacing: -0.01em;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, color 0.25s ease;
 }
 
-.olaolu-menu-email:hover {
-  opacity: 0.6;
+.olaolu-menu-email:active {
+  opacity: 0.65;
 }
 
 .olaolu-menu-social-row {
   display: flex;
   align-items: center;
   gap: 1.75rem;
+  flex-wrap: wrap;
 }
 
 .olaolu-menu-social-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 0.25rem 0;
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--title-secondary);
   letter-spacing: -0.01em;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease, opacity 120ms ease-out;
 }
 
-.olaolu-menu-social-link:hover {
-  color: var(--title-color);
-  transform: translateY(-1px);
+.olaolu-menu-social-link:active {
+  opacity: 0.65;
+  transform: scale(0.96);
 }
 
 .olaolu-menu-social-link svg {
@@ -209,8 +251,28 @@
   transition: transform 0.2s ease;
 }
 
-.olaolu-menu-social-link:hover svg {
-  transform: scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+  .olaolu-toggle-btn:hover .toggle-line-bottom {
+    width: 24px;
+  }
+
+  .olaolu-menu-link:hover {
+    opacity: 0.6;
+    transform: translateX(4px);
+  }
+
+  .olaolu-menu-email:hover {
+    opacity: 0.6;
+  }
+
+  .olaolu-menu-social-link:hover {
+    color: var(--title-color);
+    transform: translateY(-1px);
+  }
+
+  .olaolu-menu-social-link:hover svg {
+    transform: scale(1.08);
+  }
 }
 
 /* ==========================================================================
@@ -218,15 +280,16 @@
    ========================================================================== */
 
 @media (max-width: 850px) {
-  .site-header {
-    padding-top: 1.75rem;
-    padding-bottom: 1rem;
-  }
-
   .olaolu-menu-plane {
-    top: -12px;
-    right: -12px;
-    width: min(340px, calc(100vw - 2rem));
-    padding: 12px 14px 1.75rem 1.5rem;
+    top: -16px;
+    right: -8px;
+    width: min(340px, calc(100vw - 1.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    padding: 16px 14px 1.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .olaolu-menu-plane {
+    padding: 18px 14px 1.5rem 1.25rem;
   }
 }

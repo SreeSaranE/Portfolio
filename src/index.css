@@ -74,6 +74,8 @@ html {
   font-size: var(--base-font-size);
   line-height: 1.6;
   text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scrollbar-gutter: stable;
@@ -81,7 +83,7 @@ html {
 
 body {
   min-width: 320px;
-  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
   color: var(--body-color);
   background-color: var(--bg-color);
@@ -126,11 +128,27 @@ a {
   transition: color 250ms ease, opacity 250ms ease, border-color 250ms ease, transform 250ms ease;
 }
 
-button {
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
   font-family: inherit;
   background: none;
   border: none;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
 }
 
 /* Headings */
@@ -145,7 +163,7 @@ h1, h2, h3, h4 {
 .site-frame {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100svh;
   position: relative;
 }
 
@@ -154,7 +172,13 @@ h1, h2, h3, h4 {
   width: 100%;
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: 2.5rem clamp(1.5rem, 5vw, 4rem) 5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) max(clamp(1rem, 5vw, 4rem), env(safe-area-inset-right, 0px)) clamp(3rem, 6vw, 5rem) max(clamp(1rem, 5vw, 4rem), env(safe-area-inset-left, 0px));
+}
+
+@media (max-width: 480px) {
+  :root {
+    --base-font-size: 16px;
+  }
 }
 
 .home-container {

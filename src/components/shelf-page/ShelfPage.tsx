@@ -2,15 +2,11 @@ import { useState } from 'react';
 import { Network, List } from 'lucide-react';
 import ObsidianGraph from './ObsidianGraph';
 import ExpandableShelfList from './ExpandableShelfList';
-import {
-  MOBILE_TOOLS,
-  LAP_TOOLS,
-  DOCKER_TOOLS,
-  type NodeDef,
-} from './shelfData';
+import { MOBILE_TOOLS, LAP_TOOLS, DOCKER_TOOLS } from './shelfData';
+import type { NodeDef } from './shelfData';
 import './ShelfPage.css';
 
-const SHELF_SECTIONS: { title: string; items: NodeDef[] }[] = [
+const SHELF_SECTIONS: Array<{ title: string; items: Array<NodeDef> }> = [
   { title: '01. Mobile Ecosystem', items: MOBILE_TOOLS },
   { title: '02. Lap & Workstation', items: LAP_TOOLS },
   { title: '03. Docker & Self-Hosted Services', items: DOCKER_TOOLS },

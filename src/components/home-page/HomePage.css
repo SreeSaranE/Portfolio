@@ -61,34 +61,36 @@
   cursor: default;
 }
 
-.strike-word:hover {
-  opacity: 1;
-  color: var(--title-color);
-  text-decoration-color: var(--title-color);
+.hero-actions {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  display: flex;
+  gap: 1.25rem 2rem;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .contact-trigger {
   display: inline-flex;
   gap: 0.4em;
   align-items: center;
-  margin-top: 1rem;
-  padding-bottom: 0.3rem;
+  margin-top: 0;
+  padding-block: 0.35rem;
   color: var(--title-color);
   border-bottom: 2px solid var(--title-color);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.2;
-  transition: color 0.35s ease, border-color 0.35s ease, opacity 0.2s ease;
+  transition: color 0.35s ease, border-color 0.35s ease, opacity 120ms ease-out, transform 120ms ease-out;
+}
+
+.contact-trigger:active {
+  opacity: 0.65;
+  transform: scale(0.98);
 }
 
 .contact-trigger.secondary {
   color: var(--title-secondary);
   border-bottom-color: var(--border-color);
-}
-
-.contact-trigger.secondary:hover {
-  color: var(--title-color);
-  border-bottom-color: var(--title-color);
 }
 
 .contact-trigger svg {
@@ -104,6 +106,33 @@
   transition: transform 0.2s ease;
 }
 
-.contact-trigger:hover svg {
-  transform: translate(0.18em, -0.18em);
+@media (hover: hover) and (pointer: fine) {
+  .strike-word:hover {
+    opacity: 1;
+    color: var(--title-color);
+    text-decoration-color: var(--title-color);
+  }
+
+  .contact-trigger.secondary:hover {
+    color: var(--title-color);
+    border-bottom-color: var(--title-color);
+  }
+
+  .contact-trigger:hover svg {
+    transform: translate(0.18em, -0.18em);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-eyebrow {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-lead {
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-body p {
+    margin-bottom: 1.25rem;
+  }
 }

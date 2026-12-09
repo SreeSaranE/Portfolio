@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ExternalLink, Plus, Minus, RotateCcw, X, Info, User } from 'lucide-react';
-import { APP_LOGOS, APP_LOGO_FIT, NODE_DEFS, EDGES, type NodeDef, type Edge } from './shelfData';
+import { APP_LOGOS, getAppLogo, getAppLogoFit, NODE_DEFS, EDGES } from './shelfData';
+import type { NodeDef, Edge } from './shelfData';
 import './ObsidianGraph.css';
 
 interface CanvasTheme {
@@ -40,19 +41,32 @@ interface SimNode extends NodeDef {
 /* ─── Helpers ─────────────────────────────────────────────────────────── */
 
 function nodeRadius(group: string): number {
-  if (group === 'root') return 32;
-  if (group === 'hub') return 26;
+  if (group === 'root') {
+    return 32;
+  }
+  if (group === 'hub') {
+    return 26;
+  }
   return 22;
 }
 
 /** Build adjacency list for quick neighbor lookup */
-function buildAdjacency(edges: Edge[]): Map<string, Set<string>> {
+function buildAdjacency(edges: Array<Edge>): Map<string, Set<string>> {
   const adj = new Map<string, Set<string>>();
   for (const e of edges) {
-    if (!adj.has(e.source)) adj.set(e.source, new Set());
-    if (!adj.has(e.target)) adj.set(e.target, new Set());
-    adj.get(e.source)!.add(e.target);
-    adj.get(e.target)!.add(e.source);
+    let sourceSet = adj.get(e.source);
+    if (!sourceSet) {
+      sourceSet = new Set();
+      adj.set(e.source, sourceSet);
+    }
+    sourceSet.add(e.target);
+
+    let targetSet = adj.get(e.target);
+    if (!targetSet) {
+      targetSet = new Set();
+      adj.set(e.target, targetSet);
+    }
+    targetSet.add(e.source);
   }
   return adj;
 }
@@ -78,12 +92,18 @@ const COLLISION_PADDING = 10;
  * the center, its children are spread evenly around it, and every other node's
  * children fan out in an arc pointing away from its own parent.
  */
-function createNodes(w: number, h: number): SimNode[] {
-  const children = new Map<string, NodeDef[]>();
+function createNodes(w: number, h: number): Array<SimNode> {
+  const children = new Map<string, Array<NodeDef>>();
   for (const def of NODE_DEFS) {
-    if (!def.parent) continue;
-    if (!children.has(def.parent)) children.set(def.parent, []);
-    children.get(def.parent)!.push(def);
+    if (!def.parent) {
+      continue;
+    }
+    let list = children.get(def.parent);
+    if (!list) {
+      list = [];
+      children.set(def.parent, list);
+    }
+    list.push(def);
   }
 
   const pos = new Map<string, { x: number; y: number }>();
@@ -117,16 +137,20 @@ function createNodes(w: number, h: number): SimNode[] {
 }
 
 function stepSimulation(
-  nodes: SimNode[],
+  nodes: Array<SimNode>,
   alpha: number,
   cx: number,
   cy: number,
   dragNodeId: string | null,
 ): number {
-  if (alpha < ALPHA_MIN) return alpha;
+  if (alpha < ALPHA_MIN) {
+    return alpha;
+  }
 
   const nodeMap = new Map<string, SimNode>();
-  for (const n of nodes) nodeMap.set(n.id, n);
+  for (const n of nodes) {
+    nodeMap.set(n.id, n);
+  }
 
   // 1) Many-body repulsion (all pairs)
   for (let i = 0; i < nodes.length; i++) {
@@ -165,7 +189,9 @@ function stepSimulation(
   for (const edge of EDGES) {
     const a = nodeMap.get(edge.source);
     const b = nodeMap.get(edge.target);
-    if (!a || !b) continue;
+    if (!a || !b) {
+      continue;
+    }
 
     const dx = b.x - a.x;
     const dy = b.y - a.y;
@@ -218,7 +244,7 @@ export function ObsidianGraph() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Simulation state
-  const nodesRef = useRef<SimNode[]>([]);
+  const nodesRef = useRef<Array<SimNode>>([]);
   const alphaRef = useRef(1);
   const wakeRef = useRef<() => void>(() => {});
   const themeRef = useRef<CanvasTheme>(
@@ -243,6 +269,11 @@ export function ObsidianGraph() {
   const isPanningRef = useRef(false);
   const pointerStartRef = useRef({ x: 0, y: 0 });
   const panStartRef = useRef({ x: 0, y: 0 });
+  const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchRef = useRef<{ dist: number; zoom: number; worldX: number; worldY: number } | null>(null);
+  const panVelRef = useRef({ x: 0, y: 0 });
+  const lastPointerRef = useRef({ x: 0, y: 0, t: 0 });
+  const nodeVelRef = useRef({ x: 0, y: 0 });
 
   // React UI state
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -278,7 +309,9 @@ export function ObsidianGraph() {
   const fitView = useCallback((ease = 0.12) => {
     const container = containerRef.current;
     const nodes = nodesRef.current;
-    if (!container || nodes.length === 0) return;
+    if (!container || nodes.length === 0) {
+      return;
+    }
 
     const { width: w, height: h } = container.getBoundingClientRect();
     const pad = 36;
@@ -324,7 +357,9 @@ export function ObsidianGraph() {
     const hovNeighbors = hovId ? ADJACENCY.get(hovId) : null;
 
     const nodeMap = new Map<string, SimNode>();
-    for (const n of nodes) nodeMap.set(n.id, n);
+    for (const n of nodes) {
+      nodeMap.set(n.id, n);
+    }
 
     ctx.save();
     ctx.clearRect(0, 0, w * dpr, h * dpr);
@@ -349,14 +384,17 @@ export function ObsidianGraph() {
 
     /** Helper: should a node be dimmed when another is hovered? */
     const isDimmed = (id: string): boolean => {
-      if (!hovId) return false;
-      if (id === hovId) return false;
+      if (!hovId || id === hovId) {
+        return false;
+      }
       return !hovNeighbors || !hovNeighbors.has(id);
     };
 
     /** Helper: is this edge connected to the hovered node? */
     const isEdgeHighlighted = (e: Edge): boolean => {
-      if (!hovId) return false;
+      if (!hovId) {
+        return false;
+      }
       return e.source === hovId || e.target === hovId;
     };
 
@@ -364,7 +402,9 @@ export function ObsidianGraph() {
     for (const edge of EDGES) {
       const a = nodeMap.get(edge.source);
       const b = nodeMap.get(edge.target);
-      if (!a || !b) continue;
+      if (!a || !b) {
+        continue;
+      }
 
       const highlighted = isEdgeHighlighted(edge);
       const dimmed = hovId !== null && !highlighted;
@@ -422,7 +462,7 @@ export function ObsidianGraph() {
         ctx.globalAlpha = 1;
       }
 
-      const fit = APP_LOGO_FIT[node.id];
+      const fit = getAppLogoFit(node.id);
 
       // Solid background circle: the logo's own colour for square logos, else white
       ctx.beginPath();
@@ -517,10 +557,14 @@ export function ObsidianGraph() {
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    if (!container || !canvas) {
+      return;
+    }
 
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+      return;
+    }
 
     let rafId = 0;
 
@@ -560,14 +604,33 @@ export function ObsidianGraph() {
         h / 2,
         dragNodeIdRef.current,
       );
-      if (autoFitRef.current) fitView();
+      if (autoFitRef.current) {
+        fitView();
+      } else if (!isPanningRef.current && !pinchRef.current) {
+        const vx = panVelRef.current.x;
+        const vy = panVelRef.current.y;
+        if (Math.hypot(vx, vy) >= 0.25) {
+          panRef.current = {
+            x: panRef.current.x + vx,
+            y: panRef.current.y + vy,
+          };
+          panVelRef.current = { x: vx * 0.91, y: vy * 0.91 };
+        } else {
+          panVelRef.current = { x: 0, y: 0 };
+        }
+      }
       draw(ctx, w, h, dpr);
 
-      if (alphaRef.current >= ALPHA_MIN) rafId = requestAnimationFrame(loop);
+      const hasMomentum = Math.hypot(panVelRef.current.x, panVelRef.current.y) >= 0.25;
+      if (alphaRef.current >= ALPHA_MIN || hasMomentum) {
+        rafId = requestAnimationFrame(loop);
+      }
     };
 
     const wake = () => {
-      if (!rafId) rafId = requestAnimationFrame(loop);
+      if (!rafId) {
+        rafId = requestAnimationFrame(loop);
+      }
     };
     wakeRef.current = wake;
     wake();
@@ -584,7 +647,9 @@ export function ObsidianGraph() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) {
+      return;
+    }
 
     const onWheel = (e: WheelEvent) => {
       // Prevents the browser from scrolling the entire webpage
@@ -609,7 +674,9 @@ export function ObsidianGraph() {
 
   const clientToWorld = useCallback((clientX: number, clientY: number) => {
     const container = containerRef.current;
-    if (!container) return { x: 0, y: 0 };
+    if (!container) {
+      return { x: 0, y: 0 };
+    }
 
     const rect = container.getBoundingClientRect();
     const cx = rect.width / 2;
@@ -626,63 +693,139 @@ export function ObsidianGraph() {
     };
   }, []);
 
-  const hitTest = useCallback((clientX: number, clientY: number): SimNode | null => {
+  const hitTest = useCallback((clientX: number, clientY: number, pointerType?: string): SimNode | null => {
     const { x, y } = clientToWorld(clientX, clientY);
     const nodes = nodesRef.current;
+    const hitPad = pointerType === 'touch' ? 14 : 8;
     for (let i = nodes.length - 1; i >= 0; i--) {
       const n = nodes[i];
       const dx = x - n.x;
       const dy = y - n.y;
-      const hitR = n.radius + 8;
-      if (dx * dx + dy * dy <= hitR * hitR) return n;
+      const hitR = n.radius + hitPad;
+      if (dx * dx + dy * dy <= hitR * hitR) {
+        return n;
+      }
     }
     return null;
   }, [clientToWorld]);
 
   /* ─── Pointer handlers ───────────────────────────────────────────────── */
 
-  const handlePointerDown = useCallback((e: React.PointerEvent) => {
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    panVelRef.current = { x: 0, y: 0 };
+    autoFitRef.current = false;
+
+    if (activePointersRef.current.size === 2) {
+      dragNodeIdRef.current = null;
+      isPanningRef.current = false;
+      const pts = [...activePointersRef.current.values()];
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      const mx = (pts[0].x + pts[1].x) / 2;
+      const my = (pts[0].y + pts[1].y) / 2;
+      const world = clientToWorld(mx, my);
+      pinchRef.current = {
+        dist: Math.max(1, Math.hypot(dx, dy)),
+        zoom: zoomRef.current,
+        worldX: world.x,
+        worldY: world.y,
+      };
+      return;
+    }
+
     pointerStartRef.current = { x: e.clientX, y: e.clientY };
     panStartRef.current = { ...panRef.current };
+    lastPointerRef.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+    nodeVelRef.current = { x: 0, y: 0 };
 
-    const hit = hitTest(e.clientX, e.clientY);
+    const hit = hitTest(e.clientX, e.clientY, e.pointerType);
     if (hit) {
-      autoFitRef.current = false;
       dragNodeIdRef.current = hit.id;
       setSelectedId(hit.id);
       reheat(0.6);
     } else {
-      autoFitRef.current = false;
       isPanningRef.current = true;
     }
-  }, [hitTest, reheat]);
+  }, [clientToWorld, hitTest, reheat]);
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
-    // Dragging a node
+    if (activePointersRef.current.has(e.pointerId)) {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    // Two-finger pinch-to-zoom anchored at midpoint
+    if (activePointersRef.current.size === 2 && pinchRef.current) {
+      const container = containerRef.current;
+      if (!container) {
+        return;
+      }
+      const pts = [...activePointersRef.current.values()];
+      const dist = Math.max(1, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      const mx = (pts[0].x + pts[1].x) / 2;
+      const my = (pts[0].y + pts[1].y) / 2;
+      const nextZoom = Math.min(2.5, Math.max(0.4, pinchRef.current.zoom * (dist / pinchRef.current.dist)));
+      zoomRef.current = nextZoom;
+
+      const rect = container.getBoundingClientRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const sx = mx - rect.left;
+      const sy = my - rect.top;
+      panRef.current = {
+        x: sx - cx - (pinchRef.current.worldX - cx) * nextZoom,
+        y: sy - cy - (pinchRef.current.worldY - cy) * nextZoom,
+      };
+      wakeRef.current();
+      return;
+    }
+
+    const now = performance.now();
+    const dt = Math.max(4, now - lastPointerRef.current.t);
+    const stepX = e.clientX - lastPointerRef.current.x;
+    const stepY = e.clientY - lastPointerRef.current.y;
+
+    // Dragging a node 1:1
     if (dragNodeIdRef.current) {
       const { x, y } = clientToWorld(e.clientX, e.clientY);
       const node = nodesRef.current.find((n) => n.id === dragNodeIdRef.current);
       if (node) {
+        const frameScale = 16.67 / dt;
+        const z = zoomRef.current;
+        nodeVelRef.current = {
+          x: nodeVelRef.current.x * 0.5 + ((stepX / z) * frameScale) * 0.5,
+          y: nodeVelRef.current.y * 0.5 + ((stepY / z) * frameScale) * 0.5,
+        };
         node.x = x;
         node.y = y;
         reheat(0.35);
       }
+      lastPointerRef.current = { x: e.clientX, y: e.clientY, t: now };
       return;
     }
 
-    // Panning the canvas
+    // Panning the canvas 1:1
     if (isPanningRef.current) {
+      const frameScale = 16.67 / dt;
+      panVelRef.current = {
+        x: panVelRef.current.x * 0.5 + (stepX * frameScale) * 0.5,
+        y: panVelRef.current.y * 0.5 + (stepY * frameScale) * 0.5,
+      };
+      lastPointerRef.current = { x: e.clientX, y: e.clientY, t: now };
       panRef.current = {
         x: panStartRef.current.x + (e.clientX - pointerStartRef.current.x),
         y: panStartRef.current.y + (e.clientY - pointerStartRef.current.y),
       };
-      reheat(0.05);
+      wakeRef.current();
       return;
     }
 
-    // Hover detection
-    const hit = hitTest(e.clientX, e.clientY);
+    // Hover detection (mouse only to avoid phantom touch hover)
+    if (e.pointerType !== 'mouse') {
+      return;
+    }
+    const hit = hitTest(e.clientX, e.clientY, e.pointerType);
     const newId = hit ? hit.id : null;
     if (newId !== hoveredIdRef.current) {
       hoveredIdRef.current = newId;
@@ -692,39 +835,87 @@ export function ObsidianGraph() {
   }, [clientToWorld, hitTest, reheat]);
 
   const handlePointerLeave = useCallback(() => {
-    if (hoveredIdRef.current === null) return;
+    if (hoveredIdRef.current === null) {
+      return;
+    }
     hoveredIdRef.current = null;
     setIsHovering(false);
     reheat(0.15);
   }, [reheat]);
 
-  const handlePointerUp = useCallback((e: React.PointerEvent) => {
-    try { (e.target as HTMLElement).releasePointerCapture(e.pointerId); } catch { /* ok */ }
-    dragNodeIdRef.current = null;
-    isPanningRef.current = false;
-    reheat(0.25);
+  const handlePointerUp = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* ok */ }
+    activePointersRef.current.delete(e.pointerId);
+
+    // Seamless transition from 2-finger pinch back to 1-finger pan
+    if (pinchRef.current) {
+      pinchRef.current = null;
+      if (activePointersRef.current.size === 1) {
+        const [remaining] = activePointersRef.current.values();
+        pointerStartRef.current = { x: remaining.x, y: remaining.y };
+        panStartRef.current = { ...panRef.current };
+        lastPointerRef.current = { x: remaining.x, y: remaining.y, t: performance.now() };
+        panVelRef.current = { x: 0, y: 0 };
+        isPanningRef.current = true;
+      }
+      return;
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const recentMove = performance.now() - lastPointerRef.current.t < 80;
+
+    if (dragNodeIdRef.current) {
+      if (!reducedMotion && recentMove) {
+        const node = nodesRef.current.find((n) => n.id === dragNodeIdRef.current);
+        if (node) {
+          node.vx = Math.max(-18, Math.min(18, nodeVelRef.current.x));
+          node.vy = Math.max(-18, Math.min(18, nodeVelRef.current.y));
+        }
+      }
+      dragNodeIdRef.current = null;
+      reheat(0.25);
+    }
+
+    if (isPanningRef.current) {
+      isPanningRef.current = false;
+      if (!reducedMotion && recentMove) {
+        panVelRef.current = {
+          x: Math.max(-36, Math.min(36, panVelRef.current.x)),
+          y: Math.max(-36, Math.min(36, panVelRef.current.y)),
+        };
+        wakeRef.current();
+      } else {
+        panVelRef.current = { x: 0, y: 0 };
+      }
+    }
   }, [reheat]);
 
   /* ─── HUD Controls ──────────────────────────────────────────────────── */
 
   const handleZoomIn = () => {
     autoFitRef.current = false;
+    panVelRef.current = { x: 0, y: 0 };
     zoomRef.current = Math.min(2.5, zoomRef.current * 1.2);
     reheat(0.15);
   };
 
   const handleZoomOut = () => {
     autoFitRef.current = false;
+    panVelRef.current = { x: 0, y: 0 };
     zoomRef.current = Math.max(0.4, zoomRef.current / 1.2);
     reheat(0.15);
   };
 
   const handleResetView = () => {
     autoFitRef.current = true;
+    panVelRef.current = { x: 0, y: 0 };
     reheat(0.5);
   };
 
   /* ─── Render ─────────────────────────────────────────────────────────── */
+
+  const selectedLogo = selectedNode ? getAppLogo(selectedNode.id) : undefined;
+  const selectedFit = selectedNode ? getAppLogoFit(selectedNode.id) : undefined;
 
   return (
     <div className="obsidian-graph-wrapper" ref={containerRef}>
@@ -766,16 +957,16 @@ export function ObsidianGraph() {
               <div className="node-card-thumb-wrap node-card-thumb-root">
                 <User size={22} aria-hidden="true" />
               </div>
-            ) : APP_LOGOS[selectedNode.id] && (
+            ) : selectedLogo && (
               <div
                 className="node-card-thumb-wrap"
-                style={APP_LOGO_FIT[selectedNode.id] && { backgroundColor: APP_LOGO_FIT[selectedNode.id].bg }}
+                style={selectedFit && { backgroundColor: selectedFit.bg }}
               >
                 <img
-                  src={APP_LOGOS[selectedNode.id]}
+                  src={selectedLogo}
                   alt={selectedNode.label}
                   className="node-card-thumb-img"
-                  style={APP_LOGO_FIT[selectedNode.id] && { transform: `scale(${APP_LOGO_FIT[selectedNode.id].zoom})` }}
+                  style={selectedFit && { transform: `scale(${selectedFit.zoom})` }}
                 />
               </div>
             )}

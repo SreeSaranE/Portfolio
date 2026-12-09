@@ -17,7 +17,7 @@ import protonLogo from '../../assets/apps/proton.webp';
 import sealLogo from '../../assets/apps/seal.webp';
 import syncthingLogo from '../../assets/apps/syncthing.webp';
 
-export const APP_LOGOS: Record<string, string> = {
+export const APP_LOGOS = {
   mobile: mobileLogo,
   lap: lapLogo,
   docker: dockerLogo,
@@ -35,17 +35,31 @@ export const APP_LOGOS: Record<string, string> = {
   jellyfin: jellyfinLogo,
   n8n: n8nLogo,
   ollama: ollamaLogo,
-};
+} satisfies Record<string, string>;
+
+const APP_LOGO_MAP = new Map<string, string>(Object.entries(APP_LOGOS));
+
+export function getAppLogo(id: string): string | undefined {
+  return APP_LOGO_MAP.get(id);
+}
 
 /**
  * Square logos that sit inside round nodes: `bg` is the logo's own background
  * colour (fills the whole circle) and `zoom` crops away transparent margins.
  */
-export const APP_LOGO_FIT: Record<string, { bg: string; zoom: number }> = {
+export const APP_LOGO_FIT = {
   jellyfin: { bg: '#000c26', zoom: 1 },
   'paperless-ngx': { bg: '#17541f', zoom: 1 },
   feeder: { bg: '#199053', zoom: 1.2 },
-};
+} satisfies Record<string, { bg: string; zoom: number }>;
+
+const APP_LOGO_FIT_MAP = new Map<string, { bg: string; zoom: number }>(
+  Object.entries(APP_LOGO_FIT),
+);
+
+export function getAppLogoFit(id: string): { bg: string; zoom: number } | undefined {
+  return APP_LOGO_FIT_MAP.get(id);
+}
 
 export interface NodeDef {
   id: string;
@@ -64,7 +78,7 @@ export interface Edge {
   target: string;
 }
 
-export const NODE_DEFS: NodeDef[] = [
+export const NODE_DEFS: Array<NodeDef> = [
   // ── Root ──
   {
     id: 'sreesaran',
@@ -270,7 +284,7 @@ export const NODE_DEFS: NodeDef[] = [
   },
 ];
 
-export const EDGES: Edge[] = [
+export const EDGES: Array<Edge> = [
   // Root -> Hubs
   { source: 'sreesaran', target: 'mobile' },
   { source: 'sreesaran', target: 'lap' },
