@@ -32,10 +32,10 @@ function Footer() {
           className="footer-social-link"
         >
           <LinkedinIcon size={14} />
-          <span>LN</span>
+          <span>IN</span>
         </a>
         <a
-          href="https://drive.google.com/file/d/1jRpsh4ehKAq8U6hkU2hzn5M0E-DZMbAB/view?usp=drive_link"
+          href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="footer-social-link"

@@ -6,60 +6,43 @@
     <title>Sreesaran E — Software Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Sreesaran E, Junior Software Engineer at Silicon Instructors. Building clean, scalable web, mobile, and AI-enabled systems."
+      content="Portfolio of Sreesaran E, Software Engineer at Silicon Instructors. Building clean, scalable web, mobile, and AI-enabled systems."
     />
     <meta name="author" content="Sreesaran E" />
-    <meta name="theme-color" content="#ededf0" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
 
     <!-- Open Graph / Meta -->
+    <meta property="og:site_name" content="Sreesaran E" />
     <meta property="og:title" content="Sreesaran E — Software Engineer" />
     <meta
       property="og:description"
-      content="Junior Software Engineer at Silicon Instructors. Building clean, scalable web, mobile, and AI-enabled systems."
+      content="Software Engineer at Silicon Instructors. Building clean, scalable web, mobile, and AI-enabled systems."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sreesaran E — Software Engineer" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sreesaran E — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software Engineer at Silicon Instructors. Building clean, scalable web, mobile, and AI-enabled systems."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta+Malar:wght@800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Pre-paint Theme Randomizer to eliminate background flash -->
-    <script>
-      (function() {
-        var themes = [
-          { id: 'grey', bg: '#E8E9E8', title: '#0d0d0f', sec: '#71717a', body: '#4b4b53', muted: '#848490', border: '#d8d8e0', borderLight: '#e4e4ea', tagBg: '#ffffff', tagBorder: '#d8d8e0', tagColor: '#3f3f46' },
-          { id: 'vermillion', bg: '#F93D0C', title: '#ffffff', sec: 'rgba(255, 255, 255, 0.86)', body: '#ffffff', muted: 'rgba(255, 255, 255, 0.72)', border: 'rgba(255, 255, 255, 0.28)', borderLight: 'rgba(255, 255, 255, 0.16)', tagBg: 'rgba(255, 255, 255, 0.18)', tagBorder: 'rgba(255, 255, 255, 0.32)', tagColor: '#ffffff' },
-          { id: 'yellow', bg: '#FFD402', title: '#0d0d0f', sec: '#3f3f46', body: '#18181b', muted: '#52525b', border: 'rgba(0, 0, 0, 0.16)', borderLight: 'rgba(0, 0, 0, 0.08)', tagBg: 'rgba(0, 0, 0, 0.07)', tagBorder: 'rgba(0, 0, 0, 0.14)', tagColor: '#0d0d0f' },
-          { id: 'indigo', bg: '#420FE7', title: '#ffffff', sec: '#ccf381', body: '#f4f4f5', muted: 'rgba(255, 255, 255, 0.65)', border: 'rgba(255, 255, 255, 0.22)', borderLight: 'rgba(255, 255, 255, 0.12)', tagBg: 'rgba(255, 255, 255, 0.12)', tagBorder: 'rgba(255, 255, 255, 0.22)', tagColor: '#ffffff' },
-          { id: 'lime', bg: '#CCF381', title: '#0d0d0f', sec: '#420fe7', body: '#18181b', muted: '#44403c', border: 'rgba(0, 0, 0, 0.16)', borderLight: 'rgba(0, 0, 0, 0.08)', tagBg: 'rgba(0, 0, 0, 0.07)', tagBorder: 'rgba(0, 0, 0, 0.14)', tagColor: '#0d0d0f' }
-        ];
-        try {
-          var last = sessionStorage.getItem('portfolio-bg-theme');
-          var pool = themes.filter(function(t) { return !last || t.id !== last; });
-          var chosen = (pool.length > 0 ? pool : themes)[Math.floor(Math.random() * (pool.length > 0 ? pool.length : themes.length))];
-          sessionStorage.setItem('portfolio-bg-theme', chosen.id);
-          var root = document.documentElement;
-          root.style.setProperty('--bg-color', chosen.bg);
-          root.style.setProperty('--title-color', chosen.title);
-          root.style.setProperty('--title-secondary', chosen.sec);
-          root.style.setProperty('--body-color', chosen.body);
-          root.style.setProperty('--text-muted', chosen.muted);
-          root.style.setProperty('--border-color', chosen.border);
-          root.style.setProperty('--border-light', chosen.borderLight);
-          root.style.setProperty('--tag-bg', chosen.tagBg);
-          root.style.setProperty('--tag-border', chosen.tagBorder);
-          root.style.setProperty('--tag-color', chosen.tagColor);
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', chosen.bg);
-        } catch(e) {}
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

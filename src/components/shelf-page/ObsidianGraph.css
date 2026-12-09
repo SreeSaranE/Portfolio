@@ -125,8 +125,11 @@
   left: 1.25rem;
   width: 340px;
   max-width: calc(100% - 2.5rem);
-  background-color: var(--tag-bg);
-  border: 1.5px solid var(--tag-border);
+  background-color: var(--bg-color);
+  background-color: color-mix(in srgb, var(--bg-color) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--border-color);
   border-radius: 10px;
   padding: 1.15rem 1.25rem;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);

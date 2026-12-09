@@ -1,16 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { GithubIcon, LinkedinIcon, CvIcon } from '../common/Icons';
-import { useTheme } from '../../context/useTheme';
+import { NavLink } from 'react-router-dom';
+import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import './NavigationBar.css';
-
-const RESUME_URL =
-  'https://drive.google.com/file/d/1jRpsh4ehKAq8U6hkU2hzn5M0E-DZMbAB/view?usp=drive_link';
 
 function NavigationBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const { currentTheme, nextTheme, cycleTheme } = useTheme();
 
   // Close menu on ESC key press
   useEffect(() => {
@@ -46,46 +41,10 @@ function NavigationBar() {
     setIsMenuOpen(false);
   };
 
-  const handleBrandClick = () => {
-    setIsMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <header className="site-header">
-      {/* Brand / Logo */}
-      <Link
-        to="/"
-        className="header-brand"
-        onClick={handleBrandClick}
-        aria-label="Sreesaran E - Home"
-      >
-        <span className="brand-text">
-          <span className="brand-latin">SREESARAN E</span>
-          <span className="brand-tamil" lang="ta" aria-hidden="true">
-            ஸ்ரீசரண் இ
-          </span>
-        </span>
-      </Link>
-
-      {/* Menu Anchor with in-page integrated white panel (Olaolu pattern) */}
+      {/* Menu Anchor with in-page integrated panel (Olaolu pattern) */}
       <div className="header-menu-anchor" ref={menuRef}>
-        {/* Theme Color Switcher Circle Button - ONLY visible when menu is opened */}
-        {isMenuOpen && (
-          <button
-            type="button"
-            className="theme-circle-btn"
-            onClick={cycleTheme}
-            aria-label={`Background color is ${currentTheme.name}. Click to change to ${nextTheme.name} (${nextTheme.bg})`}
-            title={`Switch background to ${nextTheme.bg}`}
-          >
-            <span
-              className="theme-circle-preview"
-              style={{ backgroundColor: nextTheme.bg }}
-            />
-          </button>
-        )}
-
         {/* Persistent In-place Morphing Button: 2 lines -> X */}
         <button
           type="button"
@@ -181,15 +140,6 @@ function NavigationBar() {
             >
               <LinkedinIcon size={16} />
               <span>LinkedIn</span>
-            </a>
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="olaolu-menu-social-link"
-            >
-              <CvIcon size={16} />
-              <span>CV /</span>
             </a>
           </div>
         </nav>

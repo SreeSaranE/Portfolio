@@ -8,23 +8,23 @@
   --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", sans-serif;
   --base-font-size: 18px;
 
-  /* Default Canvas: Soft Neutral Grey with Coordinated Typography */
-  --bg-color: #ededf0;               /* Neutral soft-grey background plane */
-  --bg-white: #ffffff;               /* Pure crisp white surface, menu & cards */
-  --bg-surface: #e4e4e8;             /* Subtle secondary surface */
-  --bg-hover: rgba(0, 0, 0, 0.04);   /* Subtle row/card hover illumination */
+  /* System Light Mode (Monochrome White) */
+  --bg-color: #ffffff;
+  --bg-surface: #f4f4f5;
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --menu-bg: #ffffff;
 
-  --title-color: #0d0d0f;            /* Primary headlines & emphasis */
-  --title-secondary: #71717a;        /* Subheadings, lead spans & secondary labels */
-  --body-color: #4b4b53;             /* Paragraph body text */
-  --text-muted: #848490;             /* Metadata, numbers & eyebrows */
+  --title-color: #09090b;
+  --title-secondary: #52525b;
+  --body-color: #3f3f46;
+  --text-muted: #71717a;
 
-  --border-color: #d8d8e0;           /* Hairline divider */
-  --border-light: #e4e4ea;           /* Faint separator */
+  --border-color: #e4e4e7;
+  --border-light: #f4f4f5;
 
-  --tag-bg: #ffffff;                 /* Pure white capsule badge */
-  --tag-border: #d8d8e0;
-  --tag-color: #3f3f46;
+  --tag-bg: #f4f4f5;
+  --tag-border: #e4e4e7;
+  --tag-color: #18181b;
 
   /* Spacing & Layout */
   --content-max-width: 1320px;
@@ -33,7 +33,28 @@
   --radius: 6px;
   --radius-full: 9999px;
 
-  color-scheme: light;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #09090b;
+    --bg-surface: #18181b;
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --menu-bg: #121215;
+
+    --title-color: #fafafa;
+    --title-secondary: #a1a1aa;
+    --body-color: #d4d4d8;
+    --text-muted: #71717a;
+
+    --border-color: #27272a;
+    --border-light: #18181b;
+
+    --tag-bg: #18181b;
+    --tag-border: #27272a;
+    --tag-color: #e4e4e7;
+  }
 }
 
 /* Base Resets */
@@ -71,12 +92,12 @@ body {
 }
 
 ::selection {
-  background-color: #0d0d0f;
-  color: #ffffff;
+  background-color: var(--title-color);
+  color: var(--bg-color);
 }
 
 :focus-visible {
-  outline: 2px dashed #0d0d0f;
+  outline: 2px dashed var(--title-color);
   outline-offset: 4px;
 }
 
@@ -139,4 +160,35 @@ h1, h2, h3, h4 {
 .home-container {
   max-width: var(--content-max-width);
   margin: 0 auto;
+}
+
+/* Route Transition (Fade + Micro-Rise) */
+.page-transition {
+  animation: pageEnter 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: pageEnterReduced 150ms ease;
+  }
+
+  @keyframes pageEnterReduced {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }

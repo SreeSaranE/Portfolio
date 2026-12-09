@@ -6,12 +6,12 @@ function HomePage() {
     <div className="home-container">
       {/* Eyebrow */}
       <p className="hero-eyebrow">
-        Hey, I&apos;m <del className="strike-word">Batman</del> Sreesaran E
+        Hey, I&apos;m <del className="strike-word">Spider-Man</del> Sreesaran E
       </p>
 
       {/* Main Display Lead */}
       <h1 className="hero-lead">
-        Currently building scalable systems under{' '}
+        I build production systems at{' '}
         <del className="strike-word">S.H.I.E.L.D.</del>{' '}
         <span>Silicon Instructors</span> as a{' '}
         <del className="strike-word">Secret Agent</del>{' '}
@@ -21,15 +21,15 @@ function HomePage() {
       {/* Narrative Body */}
       <div className="hero-body">
         <p>
-          When I&apos;m not shipping production systems in <strong>Python</strong>, <strong>C#</strong>, and <strong>React</strong>, I spend my cycles orchestrating multi-container <strong>Docker homelabs</strong>, running local LLMs with <strong>Ollama</strong>, and daily driving <strong>Arch Linux</strong> (<del className="strike-word">btw</del>).
+          At work, I write Python, C#, and React. On my own projects, I build open-source, privacy-first software that runs locally and stays fast.
         </p>
 
         <p>
-          I build software focused on speed, privacy, and digital sovereignty—taking the <del className="strike-word">red pill</del> into offline-first applications, self-hosted media systems, and clean reader interfaces that respect user attention.
+          My daily machine runs Arch Linux <del className="strike-word">btw</del> alongside a Docker homelab. I use it to run local LLMs with Ollama and host my own services.
         </p>
 
         <p>
-          In my free time, when I&apos;m not taming <del className="strike-word">Night Furies</del> complex distributed architectures, I explore edge computer vision, open-source tooling, and the evolving frontier of local AI.
+          Lately, I have been working on <del className="strike-word">Night Furies</del> edge computer vision and developer tools.
         </p>
 
         {/* Direct Contact Action */}

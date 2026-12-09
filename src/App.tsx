@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import NavigationBar from './components/navigation/NavigationBar';
 import Footer from './components/footer/Footer';
 import HomePage from './components/home-page/HomePage';
-import ProjectPage from './components/project-page/ProjectPage';
-import ShelfPage from './components/shelf-page/ShelfPage';
-import { ThemeProvider } from './context/ThemeContext';
+
+const ProjectPage = lazy(() => import('./components/project-page/ProjectPage'));
+const ShelfPage = lazy(() => import('./components/shelf-page/ShelfPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -17,25 +17,35 @@ function ScrollToTop() {
   return null;
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <Suspense fallback={null}>
+      <div key={location.pathname} className="page-transition">
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/works" element={<ProjectPage />} />
+          <Route path="/work" element={<Navigate to="/works" replace />} />
+          <Route path="/shelf" element={<ShelfPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+    </Suspense>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <ThemeProvider>
-        <ScrollToTop />
-        <div className="site-frame">
-          <NavigationBar />
-          <main className="site-main">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/works" element={<ProjectPage />} />
-              <Route path="/work" element={<Navigate to="/works" replace />} />
-              <Route path="/shelf" element={<ShelfPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </ThemeProvider>
+      <ScrollToTop />
+      <div className="site-frame">
+        <NavigationBar />
+        <main className="site-main">
+          <AnimatedRoutes />
+        </main>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
