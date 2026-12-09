@@ -88,12 +88,38 @@
 }
 
 /* ==========================================================================
-   Menu Plane (Monochrome surface adapting to system theme)
+   Menu Plane (Inverted monochrome surface opposite the system theme)
    ========================================================================== */
+
+.olaolu-menu-plane,
+.olaolu-toggle-btn.toggle-open {
+  --bg-color: #09090b;
+  --bg-surface: #18181b;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --menu-bg: #121215;
+  --title-color: #fafafa;
+  --title-secondary: #a1a1aa;
+  --border-color: #27272a;
+  --border-light: #27272a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .olaolu-menu-plane,
+  .olaolu-toggle-btn.toggle-open {
+    --bg-color: #ffffff;
+    --bg-surface: #f4f4f5;
+    --bg-hover: rgba(0, 0, 0, 0.04);
+    --menu-bg: #ffffff;
+    --title-color: #09090b;
+    --title-secondary: #52525b;
+    --border-color: #e4e4e7;
+    --border-light: #e4e4e7;
+  }
+}
 
 .olaolu-menu-plane {
   position: absolute;
-  top: -12px;
+  top: -24px;
   right: -12px;
   width: 360px;
   max-width: calc(100vw - 2.5rem);
@@ -101,16 +127,24 @@
   border-radius: 0;
   border: 1px solid var(--border-color);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
-  padding: 12px 14px 2rem 2rem;
+  padding: 24px 14px 2rem 2rem;
   z-index: 1040;
   transform-origin: 100% 0;
   transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.25s;
+              visibility 0.25s,
+              background-color 0.35s ease,
+              border-color 0.35s ease;
   opacity: 0;
   visibility: hidden;
   transform: scale(0.92);
   pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .olaolu-menu-plane {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  }
 }
 
 .olaolu-menu-plane.is-open {
@@ -146,7 +180,7 @@
   font-weight: 500;
   color: var(--title-color);
   letter-spacing: -0.015em;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.25s ease;
 }
 
 .olaolu-menu-link:hover {
@@ -163,7 +197,8 @@
   width: 100%;
   height: 1px;
   background-color: var(--border-light);
-  margin: 1.75rem 0 1.5rem;
+  margin: 1.15rem 0 1.35rem;
+  transition: background-color 0.25s ease;
 }
 
 .olaolu-menu-email-wrap {
@@ -175,7 +210,7 @@
   font-weight: 500;
   color: var(--title-color);
   letter-spacing: -0.01em;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, color 0.25s ease;
 }
 
 .olaolu-menu-email:hover {
@@ -224,9 +259,9 @@
   }
 
   .olaolu-menu-plane {
-    top: -12px;
+    top: -20px;
     right: -12px;
     width: min(340px, calc(100vw - 2rem));
-    padding: 12px 14px 1.75rem 1.5rem;
+    padding: 20px 14px 1.75rem 1.5rem;
   }
 }
