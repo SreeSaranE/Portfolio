@@ -59,8 +59,11 @@ function ProjectPage() {
   useEffect(() => {
     if (!zoomedPetal) {return;}
 
+    const isElement = (target: EventTarget | null): target is Element =>
+      target !== null && 'nodeType' in target && target.nodeType === Node.ELEMENT_NODE;
+
     const handlePointerDown = (e: PointerEvent) => {
-      if (!(e.target instanceof Element && e.target.closest('.mp-bloom-petal'))) {
+      if (!(isElement(e.target) && e.target.closest('.mp-bloom-petal'))) {
         setZoomedPetal(null);
       }
     };

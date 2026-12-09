@@ -144,11 +144,14 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
     const isModalScrollable = (el: HTMLDivElement | null) =>
       Boolean(el && el.scrollHeight > el.clientHeight);
 
+    const isNode = (target: EventTarget | null): target is Node =>
+      target !== null && 'nodeType' in target && typeof target.nodeType === 'number';
+
     const onWheel = (e: WheelEvent) => {
       const modalEl = modalRef.current;
       if (
         modalEl &&
-        e.target instanceof Node &&
+        isNode(e.target) &&
         modalEl.contains(e.target) &&
         isModalScrollable(modalEl)
       ) {
@@ -168,7 +171,7 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
       if (
         !(
           modalEl &&
-          e.target instanceof Node &&
+          isNode(e.target) &&
           modalEl.contains(e.target) &&
           isModalScrollable(modalEl)
         )
@@ -194,7 +197,7 @@ export function ExpandableShelfList({ sections }: ExpandableShelfListProps) {
       }
 
       if (scrollKeys.has(e.key)) {
-        if (e.key === ' ' && e.target instanceof HTMLButtonElement) {
+        if (e.key === ' ' && e.target !== null && 'tagName' in e.target && e.target.tagName === 'BUTTON') {
           return;
         }
         if (!isModalScrollable(modalRef.current)) {

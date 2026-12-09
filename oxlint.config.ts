@@ -8,7 +8,6 @@ export default defineConfig({
   rules: {
     'react/rules-of-hooks': 'error',
     'react/only-export-components': ['warn', { allowConstantExport: true }],
-    '@nkzw/no-instanceof': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
   },
 });
