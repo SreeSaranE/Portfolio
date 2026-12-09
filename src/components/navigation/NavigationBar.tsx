@@ -24,8 +24,11 @@ function NavigationBar() {
 
   // Close menu when clicking anywhere outside of it
   useEffect(() => {
+    const isNode = (target: EventTarget | null): target is Node =>
+      target !== null && 'nodeType' in target && typeof target.nodeType === 'number';
+
     const handleClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+      if (menuRef.current && (!isNode(e.target) || !menuRef.current.contains(e.target))) {
         setIsMenuOpen(false);
       }
     };

@@ -655,8 +655,8 @@ export function ObsidianGraph() {
 
   /* ─── Pointer handlers ───────────────────────────────────────────────── */
 
-  const handlePointerDown = useCallback((e: React.PointerEvent) => {
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
     pointerStartRef.current = { x: e.clientX, y: e.clientY };
     panStartRef.current = { ...panRef.current };
 
@@ -712,8 +712,8 @@ export function ObsidianGraph() {
     reheat(0.15);
   }, [reheat]);
 
-  const handlePointerUp = useCallback((e: React.PointerEvent) => {
-    try { (e.target as HTMLElement).releasePointerCapture(e.pointerId); } catch { /* ok */ }
+  const handlePointerUp = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* ok */ }
     dragNodeIdRef.current = null;
     isPanningRef.current = false;
     reheat(0.25);
