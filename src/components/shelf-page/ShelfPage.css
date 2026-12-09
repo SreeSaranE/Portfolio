@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .shelf-header {
-  margin-top: 2rem;
+  margin-top: 0;
   margin-bottom: 2rem;
 }
 
@@ -77,116 +77,12 @@
   margin-top: 0.5rem;
 }
 
-/* List View Fallback */
-.shelf-list-view {
-  width: 100%;
-  margin-top: 1rem;
-}
-
-.shelf-section {
-  margin-bottom: 2.75rem;
-}
-
-.shelf-section-title {
-  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
-  font-weight: 600;
-  color: var(--title-color);
-  letter-spacing: -0.015em;
-  margin-bottom: 0.85rem;
-  transition: color 0.35s ease;
-}
-
-/* Simple Directory Rows */
-.shelf-simple-list {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.shelf-simple-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.15rem 0.5rem;
-  border-top: 1px solid var(--border-color);
-  color: var(--title-color);
-  text-decoration: none;
-  transition: background-color 0.2s ease, padding-left 0.2s ease, border-color 0.35s ease;
-}
-
-.shelf-simple-row:last-child {
-  border-bottom: 1px solid var(--border-color);
-}
-
-.shelf-simple-row:not(.static):hover {
-  background-color: var(--bg-hover);
-  padding-left: 0.85rem;
-}
-
-.shelf-item-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.shelf-list-icon-wrap {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.shelf-list-app-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.shelf-item-name {
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--title-color);
-  transition: color 0.2s ease;
-}
-
-.shelf-item-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.shelf-item-role {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--title-secondary);
-  transition: color 0.35s ease;
-}
-
-.shelf-item-arrow {
-  color: var(--text-muted);
-  transition: transform 0.2s ease, color 0.2s ease;
-  flex-shrink: 0;
-}
-
-.shelf-simple-row:hover .shelf-item-arrow {
-  color: var(--title-color);
-  transform: translate(2px, -2px);
-}
-
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
 @media (max-width: 640px) {
   .shelf-header {
-    margin-top: 1rem;
     margin-bottom: 1.5rem;
   }
 
@@ -198,25 +94,5 @@
 
   .shelf-view-switcher {
     align-self: flex-start;
-  }
-
-  .shelf-section {
-    margin-bottom: 2.25rem;
-  }
-
-  .shelf-simple-row {
-    padding: 1rem 0;
-  }
-
-  .shelf-item-name {
-    font-size: 1.05rem;
-  }
-
-  .shelf-item-role {
-    font-size: 0.8rem;
-  }
-
-  .shelf-simple-row:not(.static):hover {
-    padding-left: 0;
   }
 }

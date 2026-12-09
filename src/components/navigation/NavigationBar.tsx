@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import './NavigationBar.css';
 
@@ -41,28 +41,8 @@ function NavigationBar() {
     setIsMenuOpen(false);
   };
 
-  const handleBrandClick = () => {
-    setIsMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <header className="site-header">
-      {/* Brand / Logo */}
-      <Link
-        to="/"
-        className="header-brand"
-        onClick={handleBrandClick}
-        aria-label="Sreesaran E - Home"
-      >
-        <span className="brand-text">
-          <span className="brand-latin">SREESARAN E</span>
-          <span className="brand-tamil" lang="ta" aria-hidden="true">
-            ஸ்ரீசரண் இ
-          </span>
-        </span>
-      </Link>
-
       {/* Menu Anchor with in-page integrated panel (Olaolu pattern) */}
       <div className="header-menu-anchor" ref={menuRef}>
         {/* Persistent In-place Morphing Button: 2 lines -> X */}

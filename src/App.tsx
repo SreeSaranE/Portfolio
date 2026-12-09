@@ -17,6 +17,24 @@ function ScrollToTop() {
   return null;
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <Suspense fallback={null}>
+      <div key={location.pathname} className="page-transition">
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/works" element={<ProjectPage />} />
+          <Route path="/work" element={<Navigate to="/works" replace />} />
+          <Route path="/shelf" element={<ShelfPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+    </Suspense>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -24,15 +42,7 @@ function App() {
       <div className="site-frame">
         <NavigationBar />
         <main className="site-main">
-          <Suspense fallback={null}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/works" element={<ProjectPage />} />
-              <Route path="/work" element={<Navigate to="/works" replace />} />
-              <Route path="/shelf" element={<ShelfPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
+          <AnimatedRoutes />
         </main>
         <Footer />
       </div>

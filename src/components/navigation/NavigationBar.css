@@ -11,55 +11,8 @@
   padding: 2.5rem clamp(1.5rem, 5vw, 4rem) 1.5rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   box-sizing: border-box;
-}
-
-.header-brand {
-  display: inline-flex;
-  align-items: center;
-  height: 34px;
-  box-sizing: border-box;
-  text-decoration: none;
-  cursor: pointer;
-  user-select: none;
-}
-
-/* Both spellings share one grid cell; hovering the brand swaps Latin -> Tamil.
-   The cell keeps the Latin width, so the hover target never shifts. */
-.brand-text {
-  display: inline-grid;
-  align-items: center;
-  color: var(--title-color);
-  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.brand-latin,
-.brand-tamil {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.brand-tamil {
-  font-family: "Mukta Malar", "Nirmala UI", "Latha", sans-serif;
-  font-weight: 800;
-  letter-spacing: 0;
-  opacity: 0;
-  transform: translateY(0.3em);
-}
-
-.header-brand:hover .brand-latin {
-  opacity: 0;
-  transform: translateY(-0.3em);
-}
-
-.header-brand:hover .brand-tamil {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .header-menu-anchor {

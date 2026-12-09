@@ -4,7 +4,6 @@
 
 .more-projects-contain {
   width: 100%;
-  margin-top: 2rem;
 }
 
 .more-projects-heading {
@@ -12,10 +11,10 @@
 }
 
 .h2-tag {
-  font-size: clamp(1rem, 1.3vw, 1.25rem);
-  font-weight: 600;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 700;
   color: var(--title-color);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   transition: color 0.35s ease;
 }
 
@@ -160,10 +159,6 @@
    ========================================================================== */
 
 @media (max-width: 850px) {
-  .more-projects-contain {
-    margin-top: 1rem;
-  }
-
   .more-projects-heading {
     margin-bottom: 1.5rem;
   }

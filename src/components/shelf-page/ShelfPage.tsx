@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { ArrowUpRight, Network, List } from 'lucide-react';
+import { Network, List } from 'lucide-react';
 import ObsidianGraph from './ObsidianGraph';
+import ExpandableShelfList from './ExpandableShelfList';
 import {
-  APP_LOGOS,
-  APP_LOGO_FIT,
   MOBILE_TOOLS,
   LAP_TOOLS,
   DOCKER_TOOLS,
@@ -16,54 +15,6 @@ const SHELF_SECTIONS: { title: string; items: NodeDef[] }[] = [
   { title: '02. Lap & Workstation', items: LAP_TOOLS },
   { title: '03. Docker & Self-Hosted Services', items: DOCKER_TOOLS },
 ];
-
-function ShelfRow({ item }: { item: NodeDef }) {
-  const logo = APP_LOGOS[item.id];
-  const fit = APP_LOGO_FIT[item.id];
-
-  const left = (
-    <div className="shelf-item-left">
-      {logo && (
-        <div
-          className="shelf-list-icon-wrap"
-          style={fit && { backgroundColor: fit.bg }}
-        >
-          <img
-            src={logo}
-            alt={item.name}
-            className="shelf-list-app-icon"
-            style={fit && { transform: `scale(${fit.zoom})` }}
-          />
-        </div>
-      )}
-      <span className="shelf-item-name">{item.name}</span>
-    </div>
-  );
-
-  if (item.url) {
-    return (
-      <a
-        href={item.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="shelf-simple-row"
-      >
-        {left}
-        <div className="shelf-item-right">
-          <span className="shelf-item-role">{item.role}</span>
-          <ArrowUpRight size={16} className="shelf-item-arrow" />
-        </div>
-      </a>
-    );
-  }
-
-  return (
-    <div className="shelf-simple-row static">
-      {left}
-      <span className="shelf-item-role">{item.role}</span>
-    </div>
-  );
-}
 
 function ShelfPage() {
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph');
@@ -112,18 +63,7 @@ function ShelfPage() {
           <ObsidianGraph />
         </section>
       ) : (
-        <div className="shelf-list-view">
-          {SHELF_SECTIONS.map((section) => (
-            <section key={section.title} className="shelf-section">
-              <h2 className="shelf-section-title">{section.title}</h2>
-              <div className="shelf-simple-list">
-                {section.items.map((item) => (
-                  <ShelfRow key={item.id} item={item} />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <ExpandableShelfList sections={SHELF_SECTIONS} />
       )}
     </div>
   );
