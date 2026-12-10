@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>05 — Bookmark Article</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          background: #ffffff;
+        }
+        .ba-base {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1080px;
+          height: 2392px;
+        }
+        .ba-base img {
+          display: block;
+          width: 1080px;
+          height: 2392px;
+        }
+        /* Bookmark icon exact bbox: (857,169,892,219), center (874,194) */
+        #ba-icon-crop {
+          position: absolute;
+          left: 842px;
+          top: 156px;
+          width: 64px;
+          height: 76px;
+          opacity: 0;
+          background-image: url("assets/07-article-bookmarked.png");
+          background-size: 1080px 2392px;
+          background-position: -842px -156px;
+          background-repeat: no-repeat;
+          transform-origin: center center;
+        }
+        #ba-full-bookmarked {
+          opacity: 0;
+        }
+        #ba-ripple {
+          position: absolute;
+          left: 806px;
+          top: 126px;
+          width: 136px;
+          height: 136px;
+          border-radius: 50%;
+          border: 6px solid rgba(37, 99, 235, 0.8);
+          background: rgba(37, 99, 235, 0.16);
+          opacity: 0;
+          pointer-events: none;
+        }
+        #ba-hand {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 0;
+          height: 0;
+          opacity: 0;
+          pointer-events: none;
+        }
+        #ba-hand-svg {
+          position: absolute;
+          left: -56px;
+          top: -17px;
+          width: 148px;
+          height: 148px;
+          transform-origin: 56px 17px;
+          filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.28));
+        }
+      </style>
+
+      <div
+        id="root"
+        data-composition-id="bookmark-article"
+        data-width="1080"
+        data-height="2392"
+        data-duration="2.4"
+      >
+        <div class="ba-base">
+          <img src="assets/06-article.png" alt="Article Unbookmarked" />
+        </div>
+
+        <div id="ba-icon-crop"></div>
+
+        <div id="ba-full-bookmarked" class="ba-base">
+          <img src="assets/07-article-bookmarked.png" alt="Article Bookmarked" />
+        </div>
+
+        <div id="ba-ripple"></div>
+
+        <div id="ba-hand">
+          <svg id="ba-hand-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M25 39V14C25 10.7 27.2 8.5 30 8.5C32.8 8.5 35 10.7 35 14V34.5C36.4 33 38.3 32.2 40.5 32.2C43.2 32.2 45.2 33.6 46 35.8C47.3 34.6 49.1 34 51 34C53.6 34 55.6 35.5 56.3 37.8C57.4 37 58.8 36.6 60.2 36.6C63.5 36.6 66 39.1 66 42.6V52.5C66 63.2 57.6 70.5 46.2 70.5H39.8C32.4 70.5 27.6 66.8 23.6 60.6L15.4 47.8C13.6 45 14.3 41.3 17 39.5C19.6 37.8 22.8 38.5 25 41.2V39Z"
+              fill="#FFFFFF"
+              stroke="#111827"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M35 34.5V43.5M46 35.8V44.2M56.3 37.8V45"
+              stroke="#111827"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          // Initial states
+          gsap.set("#ba-icon-crop", { opacity: 0, scale: 0.65 });
+          gsap.set("#ba-full-bookmarked", { opacity: 0 });
+          gsap.set("#ba-ripple", { scale: 0.15, opacity: 0 });
+          gsap.set("#ba-hand", { x: 960, y: 640, opacity: 0 });
+          gsap.set("#ba-hand-svg", { scale: 1, rotation: 8 });
+
+          // 1. Hand enters cleanly toward bookmark icon (874, 194)
+          tl.fromTo(
+            "#ba-hand",
+            { x: 960, y: 640, opacity: 0 },
+            { x: 874, y: 194, opacity: 1, duration: 0.6, ease: "power3.out" },
+            0.18,
+          );
+          tl.fromTo("#ba-hand-svg", { rotation: 10 }, { rotation: 0, duration: 0.6, ease: "power3.out" }, 0.18);
+
+          // 2. Tap press + blue ripple + bookmark spring pop
+          tl.to("#ba-hand-svg", { scale: 0.84, rotation: -6, duration: 0.11, ease: "power2.in" }, 0.84);
+          tl.fromTo(
+            "#ba-ripple",
+            { scale: 0.2, opacity: 0.9 },
+            { scale: 1.5, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false },
+            0.88,
+          );
+          tl.fromTo(
+            "#ba-icon-crop",
+            { opacity: 0, scale: 0.6 },
+            { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.6)", immediateRender: false },
+            0.9,
+          );
+
+          // 3. Hand releases & glides out so blue bookmark is cleanly visible
+          tl.to("#ba-hand-svg", { scale: 1, rotation: 0, duration: 0.16, ease: "back.out(1.6)" }, 0.98);
+          tl.to("#ba-full-bookmarked", { opacity: 1, duration: 0.1, ease: "none" }, 1.24);
+          tl.to(
+            "#ba-hand",
+            { x: 1020, y: 590, opacity: 0, duration: 0.38, ease: "power2.in" },
+            1.2,
+          );
+
+          window.__timelines["bookmark-article"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>

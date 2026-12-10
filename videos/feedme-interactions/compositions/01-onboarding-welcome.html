@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01 — Onboarding Welcome</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          background: #ffffff;
+        }
+        .ow-screen {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1080px;
+          height: 2392px;
+        }
+        .ow-screen img {
+          display: block;
+          width: 1080px;
+          height: 2392px;
+        }
+        #ow-cta-mask {
+          position: absolute;
+          left: 58px;
+          top: 2146px;
+          width: 964px;
+          height: 146px;
+          background: #ffffff;
+        }
+        #ow-cta-crop {
+          position: absolute;
+          left: 63px;
+          top: 2151px;
+          width: 954px;
+          height: 136px;
+          border-radius: 30px;
+          background-image: url("assets/01-onboarding-welcome.png");
+          background-size: 1080px 2392px;
+          background-position: -63px -2151px;
+          background-repeat: no-repeat;
+          transform-origin: center center;
+        }
+        #ow-scrim {
+          position: absolute;
+          inset: 0;
+          background: #0f172a;
+          opacity: 0;
+          pointer-events: none;
+        }
+        #ow-screen2 {
+          box-shadow: -28px 0 64px rgba(15, 23, 42, 0.22);
+        }
+        #ow-ripple {
+          position: absolute;
+          left: 490px;
+          top: 2148px;
+          width: 140px;
+          height: 140px;
+          border-radius: 50%;
+          border: 6px solid rgba(255, 255, 255, 0.9);
+          background: rgba(255, 255, 255, 0.22);
+          opacity: 0;
+          pointer-events: none;
+        }
+        #ow-hand {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 0;
+          height: 0;
+          opacity: 0;
+          pointer-events: none;
+        }
+        #ow-hand-svg {
+          position: absolute;
+          left: -56px;
+          top: -17px;
+          width: 148px;
+          height: 148px;
+          transform-origin: 56px 17px;
+          filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.28));
+        }
+      </style>
+
+      <div
+        id="root"
+        data-composition-id="onboarding-welcome"
+        data-width="1080"
+        data-height="2392"
+        data-duration="2.6"
+      >
+        <div id="ow-screen1" class="ow-screen">
+          <img src="assets/01-onboarding-welcome.png" alt="FeedMe Onboarding Welcome" />
+          <div id="ow-cta-mask"></div>
+          <div id="ow-cta-crop"></div>
+          <div id="ow-scrim"></div>
+        </div>
+
+        <div id="ow-screen2" class="ow-screen">
+          <img src="assets/02-onboarding-categories-empty.png" alt="FeedMe Categories" />
+        </div>
+
+        <div id="ow-ripple"></div>
+
+        <div id="ow-hand">
+          <svg id="ow-hand-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M25 39V14C25 10.7 27.2 8.5 30 8.5C32.8 8.5 35 10.7 35 14V34.5C36.4 33 38.3 32.2 40.5 32.2C43.2 32.2 45.2 33.6 46 35.8C47.3 34.6 49.1 34 51 34C53.6 34 55.6 35.5 56.3 37.8C57.4 37 58.8 36.6 60.2 36.6C63.5 36.6 66 39.1 66 42.6V52.5C66 63.2 57.6 70.5 46.2 70.5H39.8C32.4 70.5 27.6 66.8 23.6 60.6L15.4 47.8C13.6 45 14.3 41.3 17 39.5C19.6 37.8 22.8 38.5 25 41.2V39Z"
+              fill="#FFFFFF"
+              stroke="#111827"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M35 34.5V43.5M46 35.8V44.2M56.3 37.8V45"
+              stroke="#111827"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          // Initial states (immediate, outside timeline so t=0 renders cleanly)
+          gsap.set("#ow-screen1", { x: 0 });
+          gsap.set("#ow-screen2", { x: 1080 });
+          gsap.set("#ow-scrim", { opacity: 0 });
+          gsap.set("#ow-cta-crop", { scale: 1 });
+          gsap.set("#ow-ripple", { scale: 0.15, opacity: 0 });
+          gsap.set("#ow-hand", { x: 860, y: 2490, opacity: 0 });
+          gsap.set("#ow-hand-svg", { scale: 1, rotation: 8 });
+
+          // 1. Hand enters toward "Let's get started" button (560, 2218)
+          tl.fromTo(
+            "#ow-hand",
+            { x: 860, y: 2490, opacity: 0 },
+            { x: 560, y: 2218, opacity: 1, duration: 0.62, ease: "power3.out" },
+            0.18,
+          );
+          tl.fromTo(
+            "#ow-hand-svg",
+            { rotation: 10 },
+            { rotation: 0, duration: 0.62, ease: "power3.out" },
+            0.18,
+          );
+
+          // 2. Synchronized press on button + hand + ripple
+          tl.to("#ow-hand-svg", { scale: 0.85, rotation: -6, duration: 0.11, ease: "power2.in" }, 0.86);
+          tl.to("#ow-cta-crop", { scale: 0.965, duration: 0.11, ease: "power2.in" }, 0.86);
+          tl.fromTo(
+            "#ow-ripple",
+            { scale: 0.2, opacity: 0.85 },
+            { scale: 1.75, opacity: 0, duration: 0.48, ease: "power2.out", immediateRender: false },
+            0.9,
+          );
+
+          // 3. Release spring
+          tl.to("#ow-hand-svg", { scale: 1, rotation: 0, duration: 0.18, ease: "back.out(1.7)" }, 0.99);
+          tl.to("#ow-cta-crop", { scale: 1, duration: 0.18, ease: "back.out(1.7)" }, 0.99);
+
+          // 4. Native push-left transition to Screen 2 + hand exit
+          tl.to("#ow-screen1", { x: -260, duration: 0.52, ease: "power3.inOut" }, 1.14);
+          tl.to("#ow-scrim", { opacity: 0.16, duration: 0.52, ease: "power2.out" }, 1.14);
+          tl.to("#ow-screen2", { x: 0, duration: 0.52, ease: "power3.inOut" }, 1.14);
+          tl.to(
+            "#ow-hand",
+            { x: 920, y: 2520, opacity: 0, duration: 0.36, ease: "power2.in" },
+            1.14,
+          );
+
+          window.__timelines["onboarding-welcome"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>

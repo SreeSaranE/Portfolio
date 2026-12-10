@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>02 — Select Categories</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          background: #ffffff;
+        }
+        .sc-base {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1080px;
+          height: 2392px;
+        }
+        .sc-base img {
+          display: block;
+          width: 1080px;
+          height: 2392px;
+        }
+        .sc-patch {
+          position: absolute;
+          opacity: 0;
+          background-image: url("assets/03-onboarding-categories-selected.png");
+          background-size: 1080px 2392px;
+          background-repeat: no-repeat;
+          transform-origin: center center;
+        }
+        /* Engineering pill: bbox (276,774,667,889) */
+        #sc-pill-eng {
+          left: 270px;
+          top: 768px;
+          width: 404px;
+          height: 126px;
+          border-radius: 63px;
+          background-position: -270px -768px;
+        }
+        /* Open Source pill: bbox (63,911,475,1025) */
+        #sc-pill-oss {
+          left: 57px;
+          top: 905px;
+          width: 424px;
+          height: 126px;
+          border-radius: 63px;
+          background-position: -57px -905px;
+        }
+        /* Gaming pill: bbox (63,1593,379,1708) */
+        #sc-pill-gaming {
+          left: 57px;
+          top: 1587px;
+          width: 328px;
+          height: 126px;
+          border-radius: 63px;
+          background-position: -57px -1587px;
+        }
+        /* Active bottom CTA: bbox (63,2151,1016,2286) */
+        #sc-cta-active {
+          left: 58px;
+          top: 2146px;
+          width: 964px;
+          height: 146px;
+          border-radius: 32px;
+          background-position: -58px -2146px;
+        }
+        #sc-full-selected {
+          opacity: 0;
+        }
+        .sc-ripple {
+          position: absolute;
+          width: 136px;
+          height: 136px;
+          border-radius: 50%;
+          border: 6px solid rgba(17, 24, 39, 0.55);
+          background: rgba(17, 24, 39, 0.14);
+          opacity: 0;
+          pointer-events: none;
+        }
+        #sc-ripple-1 {
+          left: 403px;
+          top: 763px;
+        }
+        #sc-ripple-2 {
+          left: 201px;
+          top: 900px;
+        }
+        #sc-ripple-3 {
+          left: 153px;
+          top: 1582px;
+        }
+        #sc-hand {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 0;
+          height: 0;
+          opacity: 0;
+          pointer-events: none;
+        }
+        #sc-hand-svg {
+          position: absolute;
+          left: -56px;
+          top: -17px;
+          width: 148px;
+          height: 148px;
+          transform-origin: 56px 17px;
+          filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.28));
+        }
+      </style>
+
+      <div
+        id="root"
+        data-composition-id="select-categories"
+        data-width="1080"
+        data-height="2392"
+        data-duration="3.0"
+      >
+        <div class="sc-base">
+          <img src="assets/02-onboarding-categories-empty.png" alt="Categories Unselected" />
+        </div>
+
+        <div id="sc-pill-eng" class="sc-patch"></div>
+        <div id="sc-pill-oss" class="sc-patch"></div>
+        <div id="sc-pill-gaming" class="sc-patch"></div>
+        <div id="sc-cta-active" class="sc-patch"></div>
+
+        <div id="sc-full-selected" class="sc-base">
+          <img src="assets/03-onboarding-categories-selected.png" alt="Categories Selected" />
+        </div>
+
+        <div id="sc-ripple-1" class="sc-ripple"></div>
+        <div id="sc-ripple-2" class="sc-ripple"></div>
+        <div id="sc-ripple-3" class="sc-ripple"></div>
+
+        <div id="sc-hand">
+          <svg id="sc-hand-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M25 39V14C25 10.7 27.2 8.5 30 8.5C32.8 8.5 35 10.7 35 14V34.5C36.4 33 38.3 32.2 40.5 32.2C43.2 32.2 45.2 33.6 46 35.8C47.3 34.6 49.1 34 51 34C53.6 34 55.6 35.5 56.3 37.8C57.4 37 58.8 36.6 60.2 36.6C63.5 36.6 66 39.1 66 42.6V52.5C66 63.2 57.6 70.5 46.2 70.5H39.8C32.4 70.5 27.6 66.8 23.6 60.6L15.4 47.8C13.6 45 14.3 41.3 17 39.5C19.6 37.8 22.8 38.5 25 41.2V39Z"
+              fill="#FFFFFF"
+              stroke="#111827"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M35 34.5V43.5M46 35.8V44.2M56.3 37.8V45"
+              stroke="#111827"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          // Initial states
+          gsap.set(["#sc-pill-eng", "#sc-pill-oss", "#sc-pill-gaming", "#sc-cta-active"], {
+            opacity: 0,
+            scale: 0.94,
+          });
+          gsap.set("#sc-full-selected", { opacity: 0 });
+          gsap.set(["#sc-ripple-1", "#sc-ripple-2", "#sc-ripple-3"], { scale: 0.15, opacity: 0 });
+          gsap.set("#sc-hand", { x: 860, y: 1260, opacity: 0 });
+          gsap.set("#sc-hand-svg", { scale: 1, rotation: 8 });
+
+          // Tap 1: Engineering (471, 831)
+          tl.fromTo(
+            "#sc-hand",
+            { x: 860, y: 1260, opacity: 0 },
+            { x: 471, y: 831, opacity: 1, duration: 0.45, ease: "power3.out" },
+            0.12,
+          );
+          tl.fromTo("#sc-hand-svg", { rotation: 10 }, { rotation: 0, duration: 0.45, ease: "power3.out" }, 0.12);
+
+          tl.to("#sc-hand-svg", { scale: 0.85, rotation: -6, duration: 0.09, ease: "power2.in" }, 0.60);
+          tl.fromTo(
+            "#sc-ripple-1",
+            { scale: 0.2, opacity: 0.8 },
+            { scale: 1.55, opacity: 0, duration: 0.42, ease: "power2.out", immediateRender: false },
+            0.64,
+          );
+          tl.fromTo(
+            "#sc-pill-eng",
+            { opacity: 0, scale: 0.92 },
+            { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.0)", immediateRender: false },
+            0.65,
+          );
+          tl.fromTo(
+            "#sc-cta-active",
+            { opacity: 0, scale: 0.98 },
+            { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out", immediateRender: false },
+            0.66,
+          );
+          tl.to("#sc-hand-svg", { scale: 1, rotation: 0, duration: 0.14, ease: "back.out(1.6)" }, 0.70);
+
+          // Tap 2: Open Source (269, 968)
+          tl.to("#sc-hand", { x: 269, y: 968, duration: 0.30, ease: "power2.inOut" }, 0.86);
+          tl.to("#sc-hand-svg", { scale: 0.85, rotation: -6, duration: 0.09, ease: "power2.in" }, 1.18);
+          tl.fromTo(
+            "#sc-ripple-2",
+            { scale: 0.2, opacity: 0.8 },
+            { scale: 1.55, opacity: 0, duration: 0.42, ease: "power2.out", immediateRender: false },
+            1.22,
+          );
+          tl.fromTo(
+            "#sc-pill-oss",
+            { opacity: 0, scale: 0.92 },
+            { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.0)", immediateRender: false },
+            1.23,
+          );
+          tl.to("#sc-hand-svg", { scale: 1, rotation: 0, duration: 0.14, ease: "back.out(1.6)" }, 1.28);
+
+          // Tap 3: Gaming (221, 1650)
+          tl.to("#sc-hand", { x: 221, y: 1650, duration: 0.36, ease: "power2.inOut" }, 1.44);
+          tl.to("#sc-hand-svg", { scale: 0.85, rotation: -6, duration: 0.09, ease: "power2.in" }, 1.82);
+          tl.fromTo(
+            "#sc-ripple-3",
+            { scale: 0.2, opacity: 0.8 },
+            { scale: 1.55, opacity: 0, duration: 0.42, ease: "power2.out", immediateRender: false },
+            1.86,
+          );
+          tl.fromTo(
+            "#sc-pill-gaming",
+            { opacity: 0, scale: 0.92 },
+            { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.0)", immediateRender: false },
+            1.87,
+          );
+          tl.to("#sc-hand-svg", { scale: 1, rotation: 0, duration: 0.14, ease: "back.out(1.6)" }, 1.92);
+
+          // Lock exact final selected screenshot & glide hand away
+          tl.to("#sc-full-selected", { opacity: 1, duration: 0.12, ease: "none" }, 2.08);
+          tl.to(
+            "#sc-hand",
+            { x: 860, y: 2140, opacity: 0, duration: 0.36, ease: "power2.in" },
+            2.06,
+          );
+
+          window.__timelines["select-categories"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>

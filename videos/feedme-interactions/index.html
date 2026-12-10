@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=2392" />
+    <title>FeedMe — Interactive Screen Flows</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 2392px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="feedme-reel"
+      data-start="0"
+      data-duration="18.8"
+      data-width="1080"
+      data-height="2392"
+    >
+      <div
+        id="slot-onboarding-welcome"
+        class="clip"
+        data-composition-id="onboarding-welcome"
+        data-composition-src="compositions/01-onboarding-welcome.html"
+        data-start="0"
+        data-duration="2.6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="2392"
+      ></div>
+      <div
+        id="slot-select-categories"
+        class="clip"
+        data-composition-id="select-categories"
+        data-composition-src="compositions/02-select-categories.html"
+        data-start="2.6"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="2392"
+      ></div>
+      <div
+        id="slot-sign-in"
+        class="clip"
+        data-composition-id="sign-in"
+        data-composition-src="compositions/03-sign-in.html"
+        data-start="5.6"
+        data-duration="2.6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="2392"
+      ></div>
+      <div
+        id="slot-open-article"
+        class="clip"
+        data-composition-id="open-article"
+        data-composition-src="compositions/04-open-article.html"
+        data-start="8.2"
+        data-duration="2.6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="2392"
+      ></div>
+      <div
+        id="slot-bookmark-article"
+        class="clip"
+        data-composition-id="bookmark-article"
+        data-composition-src="compositions/05-bookmark-article.html"
+        data-start="10.8"
+        data-duration="2.4"
+        data-track-index="0"
+        data-width="1080"
+        data-height="2392"
+      ></div>
+      <div
+        id="slot-open-sidebar"
+        class="clip"
+        data-composition-id="open-sidebar"
+        data-composition-src="compositions/06-open-sidebar.html"
+        data-start="13.2"
+        data-duration="2.6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="2392"
+      ></div>
+      <div
+        id="slot-manage-feeds"
+        class="clip"
+        data-composition-id="manage-feeds"
+        data-composition-src="compositions/07-manage-feeds.html"
+        data-start="15.8"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="2392"
+      ></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["feedme-reel"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>03 — Sign In</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          background: #ffffff;
+        }
+        .si-screen {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1080px;
+          height: 2392px;
+        }
+        .si-screen img {
+          display: block;
+          width: 1080px;
+          height: 2392px;
+        }
+        #si-google-mask {
+          position: absolute;
+          left: 58px;
+          top: 1039px;
+          width: 964px;
+          height: 134px;
+          background: #ffffff;
+        }
+        #si-google-crop {
+          position: absolute;
+          left: 63px;
+          top: 1044px;
+          width: 954px;
+          height: 124px;
+          border-radius: 28px;
+          overflow: hidden;
+          background-image: url("assets/04-signin.png");
+          background-size: 1080px 2392px;
+          background-position: -63px -1044px;
+          background-repeat: no-repeat;
+          transform-origin: center center;
+        }
+        #si-google-tint {
+          position: absolute;
+          inset: 0;
+          background: rgba(17, 24, 39, 0.08);
+          opacity: 0;
+        }
+        #si-home {
+          opacity: 0;
+        }
+        #si-ripple {
+          position: absolute;
+          left: 470px;
+          top: 1035px;
+          width: 140px;
+          height: 140px;
+          border-radius: 50%;
+          border: 6px solid rgba(17, 24, 39, 0.45);
+          background: rgba(17, 24, 39, 0.1);
+          opacity: 0;
+          pointer-events: none;
+        }
+        #si-hand {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 0;
+          height: 0;
+          opacity: 0;
+          pointer-events: none;
+        }
+        #si-hand-svg {
+          position: absolute;
+          left: -56px;
+          top: -17px;
+          width: 148px;
+          height: 148px;
+          transform-origin: 56px 17px;
+          filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.28));
+        }
+      </style>
+
+      <div
+        id="root"
+        data-composition-id="sign-in"
+        data-width="1080"
+        data-height="2392"
+        data-duration="2.6"
+      >
+        <div id="si-signin" class="si-screen">
+          <img src="assets/04-signin.png" alt="FeedMe Sign In" />
+          <div id="si-google-mask"></div>
+          <div id="si-google-crop">
+            <div id="si-google-tint"></div>
+          </div>
+        </div>
+
+        <div id="si-home" class="si-screen">
+          <img src="assets/05-homepage.png" alt="FeedMe Homepage" />
+        </div>
+
+        <div id="si-ripple"></div>
+
+        <div id="si-hand">
+          <svg id="si-hand-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M25 39V14C25 10.7 27.2 8.5 30 8.5C32.8 8.5 35 10.7 35 14V34.5C36.4 33 38.3 32.2 40.5 32.2C43.2 32.2 45.2 33.6 46 35.8C47.3 34.6 49.1 34 51 34C53.6 34 55.6 35.5 56.3 37.8C57.4 37 58.8 36.6 60.2 36.6C63.5 36.6 66 39.1 66 42.6V52.5C66 63.2 57.6 70.5 46.2 70.5H39.8C32.4 70.5 27.6 66.8 23.6 60.6L15.4 47.8C13.6 45 14.3 41.3 17 39.5C19.6 37.8 22.8 38.5 25 41.2V39Z"
+              fill="#FFFFFF"
+              stroke="#111827"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M35 34.5V43.5M46 35.8V44.2M56.3 37.8V45"
+              stroke="#111827"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          // Initial states
+          gsap.set("#si-signin", { scale: 1, opacity: 1 });
+          gsap.set("#si-home", { y: 96, opacity: 0 });
+          gsap.set("#si-google-crop", { scale: 1 });
+          gsap.set("#si-google-tint", { opacity: 0 });
+          gsap.set("#si-ripple", { scale: 0.15, opacity: 0 });
+          gsap.set("#si-hand", { x: 880, y: 1520, opacity: 0 });
+          gsap.set("#si-hand-svg", { scale: 1, rotation: 8 });
+
+          // 1. Approach "Continue with Google" (540, 1105)
+          tl.fromTo(
+            "#si-hand",
+            { x: 880, y: 1520, opacity: 0 },
+            { x: 540, y: 1105, opacity: 1, duration: 0.6, ease: "power3.out" },
+            0.18,
+          );
+          tl.fromTo("#si-hand-svg", { rotation: 10 }, { rotation: 0, duration: 0.6, ease: "power3.out" }, 0.18);
+
+          // 2. Tap press + ripple
+          tl.to("#si-hand-svg", { scale: 0.85, rotation: -6, duration: 0.11, ease: "power2.in" }, 0.84);
+          tl.to("#si-google-crop", { scale: 0.968, duration: 0.11, ease: "power2.in" }, 0.84);
+          tl.to("#si-google-tint", { opacity: 1, duration: 0.11, ease: "power2.in" }, 0.84);
+          tl.fromTo(
+            "#si-ripple",
+            { scale: 0.2, opacity: 0.8 },
+            { scale: 1.75, opacity: 0, duration: 0.46, ease: "power2.out", immediateRender: false },
+            0.88,
+          );
+
+          // 3. Release
+          tl.to("#si-hand-svg", { scale: 1, rotation: 0, duration: 0.16, ease: "back.out(1.7)" }, 0.97);
+          tl.to("#si-google-crop", { scale: 1, duration: 0.16, ease: "back.out(1.7)" }, 0.97);
+          tl.to("#si-google-tint", { opacity: 0, duration: 0.16, ease: "power2.out" }, 0.97);
+
+          // 4. Transition into FeedMe Homepage + hand exit
+          tl.to("#si-signin", { scale: 0.96, opacity: 0, duration: 0.46, ease: "power3.inOut" }, 1.14);
+          tl.fromTo(
+            "#si-home",
+            { y: 96, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false },
+            1.14,
+          );
+          tl.to(
+            "#si-hand",
+            { x: 920, y: 1560, opacity: 0, duration: 0.34, ease: "power2.in" },
+            1.12,
+          );
+
+          window.__timelines["sign-in"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>
