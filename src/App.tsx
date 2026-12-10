@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import NavigationBar from './components/navigation/NavigationBar';
 import Footer from './components/footer/Footer';
 import HomePage from './components/home-page/HomePage';
+import ProjectDetailPage from './components/project-page/ProjectDetailPage';
 
 const ProjectPage = lazy(() => import('./components/project-page/ProjectPage'));
 const ShelfPage = lazy(() => import('./components/shelf-page/ShelfPage'));
@@ -26,6 +27,7 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/works" element={<ProjectPage />} />
+          <Route path="/works/:slug" element={<ProjectDetailPage />} />
           <Route path="/work" element={<Navigate to="/works" replace />} />
           <Route path="/shelf" element={<ShelfPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
