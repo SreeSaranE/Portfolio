@@ -27,4 +27,8 @@ dist-ssr
 .agents/
 .gemini/
 
+# HyperFrames caches and thumbnails
+.hyperframes/
+.thumbnails/
+
 docs/
