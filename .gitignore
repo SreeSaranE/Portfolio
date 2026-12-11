@@ -32,3 +32,9 @@ dist-ssr
 .thumbnails/
 
 docs/
+
+# Local media and raw assets
+flow-feedme/
+logo/
+noun/
+videos/
