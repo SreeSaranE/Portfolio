@@ -240,7 +240,7 @@ function ProjectPage() {
 
   const handleSelectItem = (index: number) => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    suppressScrollUntilRef.current = performance.now() + (reducedMotion ? 150 : 850);
+    suppressScrollUntilRef.current = performance.now() + (reducedMotion ? 150 : 1050);
     setActiveIndex(index);
     requestAnimationFrame(() => {
       itemRefs.current[index]?.scrollIntoView({
@@ -387,7 +387,7 @@ function ProjectPage() {
                           onClick={(event) => {
                             event.stopPropagation();
                             if (isActive) {
-                              suppressScrollUntilRef.current = performance.now() + 400;
+                              suppressScrollUntilRef.current = performance.now() + 950;
                               setActiveIndex(-1);
                             } else {
                               handleSelectItem(index);
