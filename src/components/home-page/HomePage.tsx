@@ -25,7 +25,7 @@ function HomePage() {
         </p>
 
         <p>
-          My daily machine runs Arch Linux <del className="strike-word">btw</del> alongside a Docker homelab. I use it to run local LLMs with Ollama and host my own services.
+          My daily machine runs Arch Linux <del className="strike-word">btw</del> alongside a Docker homelab. I use it to run local LLMs, so my 2 a.m. questions about how to exit Vim never end up in someone&apos;s training data.
         </p>
 
         <p>

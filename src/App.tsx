@@ -26,6 +26,7 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/works" element={<ProjectPage />} />
+          <Route path="/works/*" element={<Navigate to="/works" replace />} />
           <Route path="/work" element={<Navigate to="/works" replace />} />
           <Route path="/shelf" element={<ShelfPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
