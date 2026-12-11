@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, NavLink, useMatch } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import './NavigationBar.css';
 
@@ -11,7 +10,6 @@ function isNode(target: EventTarget | null): target is Node {
 function NavigationBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const isProjectDetail = Boolean(useMatch('/works/:slug'));
 
   // Close menu on ESC key press
   useEffect(() => {
@@ -49,12 +47,6 @@ function NavigationBar() {
 
   return (
     <header className="site-header">
-      {isProjectDetail && (
-        <Link to="/works" className="header-back-link" onClick={handleClose}>
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to works</span>
-        </Link>
-      )}
       {/* Menu Anchor with in-page integrated panel (Olaolu pattern) */}
       <div className="header-menu-anchor" ref={menuRef}>
         {/* Persistent In-place Morphing Button: 2 lines -> X */}
