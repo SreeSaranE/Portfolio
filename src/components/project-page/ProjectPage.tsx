@@ -13,6 +13,7 @@ function isElement(target: EventTarget | null): target is Element {
 function ProjectPage() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPreviewMode, setIsPreviewMode] = useState(false);
 
   const listRef = useRef<HTMLUListElement | null>(null);
   const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
@@ -35,6 +36,7 @@ function ProjectPage() {
     const totalFlipMs = FLIP_DURATION_MS + (PROJECTS.length - 1) * FLIP_STAGGER_MS;
     suppressScrollUntilRef.current =
       performance.now() + (reducedMotion ? 150 : totalFlipMs + 950);
+    setIsPreviewMode(false);
     setIsExpanded(true);
 
     if (reducedMotion) {
@@ -79,6 +81,7 @@ function ProjectPage() {
     firstRectsRef.current = itemRefs.current.map((el) =>
       el ? el.getBoundingClientRect() : null,
     );
+    setIsPreviewMode(false);
     setIsExpanded(false);
   };
 
@@ -171,7 +174,16 @@ function ProjectPage() {
   }, [isExpanded]);
 
   useEffect(() => {
-    if (!isExpanded) {
+    return () => {
+      if (expandOpenTimerRef.current !== null) {
+        window.clearTimeout(expandOpenTimerRef.current);
+        expandOpenTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isExpanded || isPreviewMode) {
       return;
     }
 
@@ -226,21 +238,22 @@ function ProjectPage() {
     window.addEventListener('resize', scheduleUpdate, { passive: true });
 
     return () => {
-      if (expandOpenTimerRef.current !== null) {
-        window.clearTimeout(expandOpenTimerRef.current);
-        expandOpenTimerRef.current = null;
-      }
       if (rafId !== 0) {
         cancelAnimationFrame(rafId);
       }
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
     };
-  }, [isExpanded]);
+  }, [isExpanded, isPreviewMode]);
 
   const handleSelectItem = (index: number) => {
+    if (expandOpenTimerRef.current !== null) {
+      window.clearTimeout(expandOpenTimerRef.current);
+      expandOpenTimerRef.current = null;
+    }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     suppressScrollUntilRef.current = performance.now() + (reducedMotion ? 150 : 1050);
+    setIsPreviewMode(false);
     setActiveIndex(index);
     requestAnimationFrame(() => {
       itemRefs.current[index]?.scrollIntoView({
@@ -387,7 +400,11 @@ function ProjectPage() {
                           onClick={(event) => {
                             event.stopPropagation();
                             if (isActive) {
-                              suppressScrollUntilRef.current = performance.now() + 950;
+                              if (expandOpenTimerRef.current !== null) {
+                                window.clearTimeout(expandOpenTimerRef.current);
+                                expandOpenTimerRef.current = null;
+                              }
+                              setIsPreviewMode(true);
                               setActiveIndex(-1);
                             } else {
                               handleSelectItem(index);
