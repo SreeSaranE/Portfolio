@@ -24,7 +24,6 @@
 
   --tag-bg: #f4f4f5;
   --tag-border: #e4e4e7;
-  --tag-color: #18181b;
 
   /* Spacing & Layout */
   --content-max-width: 1320px;
@@ -53,7 +52,6 @@
 
     --tag-bg: #18181b;
     --tag-border: #27272a;
-    --tag-color: #e4e4e7;
   }
 }
 
