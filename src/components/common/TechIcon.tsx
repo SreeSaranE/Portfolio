@@ -121,7 +121,7 @@ export function TechIcon({ tag, size = 13, className = '' }: TechIconProps) {
     );
   }
 
-  if (key === 'postgresql' || key === 'postgres') {
+  if (key === 'postgresql' || key === 'postgres' || key === 'sqlite') {
     return <Database size={size} strokeWidth={1.8} className={className} aria-hidden="true" />;
   }
 

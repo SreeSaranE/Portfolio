@@ -1,5 +1,6 @@
 import nounApiLogo from '../../assets/logos/noun-api.webp';
 import feedmeLogo from '../../assets/logos/feedme.webp';
+import moneymeLogo from '../../assets/logos/moneyme.webp';
 import articalizeLogo from '../../assets/logos/articalize.webp';
 import tubemeLogo from '../../assets/logos/tubeme.webp';
 
@@ -38,8 +39,19 @@ export const PROJECTS: Array<Project> = [
     logo: feedmeLogo,
   },
   {
-    slug: 'articalize',
+    slug: 'moneyme',
     number: '03',
+    title: 'MoneyMe',
+    category: 'Mobile / Offline Expense Tracker',
+    description:
+      'Offline expense app to log GPay receipts, sort spending, and track accounts.',
+    tags: ['React Native', 'Expo', 'SQLite'],
+    githubUrl: 'https://github.com/SreeSaranE/MoneyMe',
+    logo: moneymeLogo,
+  },
+  {
+    slug: 'articalize',
+    number: '04',
     title: 'Articalize',
     category: 'Mobile / AI Reader',
     description:
@@ -50,7 +62,7 @@ export const PROJECTS: Array<Project> = [
   },
   {
     slug: 'tubeme',
-    number: '04',
+    number: '05',
     title: 'TubeMe',
     category: 'Full-Stack / Media Archiving',
     description:

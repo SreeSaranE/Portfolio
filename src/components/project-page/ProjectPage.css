@@ -54,6 +54,10 @@
   --works-accent: #4910bc;
 }
 
+.works-item[data-project='moneyme'] {
+  --works-accent: #519a67;
+}
+
 .works-item[data-project='articalize'] {
   --works-accent: #0197b2;
 }
@@ -69,6 +73,10 @@
 
   .works-item[data-project='feedme'] {
     --works-accent: #8b5cf6;
+  }
+
+  .works-item[data-project='moneyme'] {
+    --works-accent: #68c282;
   }
 
   .works-item[data-project='articalize'] {
