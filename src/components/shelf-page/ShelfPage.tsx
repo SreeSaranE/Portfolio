@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Network, List } from 'lucide-react';
 import ObsidianGraph from './ObsidianGraph';
-import ExpandableShelfList from './ExpandableShelfList';
+import ShelfList from './ShelfList';
 import { MOBILE_TOOLS, LAP_TOOLS, DOCKER_TOOLS } from './shelfData';
 import type { NodeDef } from './shelfData';
 import './ShelfPage.css';
@@ -59,7 +59,7 @@ function ShelfPage() {
           <ObsidianGraph />
         </section>
       ) : (
-        <ExpandableShelfList sections={SHELF_SECTIONS} />
+        <ShelfList sections={SHELF_SECTIONS} />
       )}
     </div>
   );
