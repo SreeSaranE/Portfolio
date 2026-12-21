@@ -2,11 +2,34 @@
    Home Page Typography & Layout
    ========================================================================== */
 
+.hero-bonsai {
+  display: block;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  line-height: 0;
+  border-radius: 4px;
+  transition: transform 120ms ease-out;
+}
+
+.hero-bonsai:active {
+  transform: scale(0.97);
+}
+
+.hero-bonsai-canvas {
+  width: 80px;
+  height: 64px;
+  display: block;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
 .hero-eyebrow {
-  margin: 0 0 2.25rem;
-  color: var(--text-muted);
+  margin: 0 0 1.5rem;
+  color: var(--title-secondary);
   font-size: clamp(0.78rem, 1.1vw, 0.95rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -15,22 +38,37 @@
 
 .hero-lead {
   max-width: 1280px;
-  margin: 0 0 2.5rem;
+  margin: 0 0 1.75rem;
   color: var(--title-color);
   font-size: clamp(1.6rem, 2.7vw, 2.6rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.045em;
   transition: color 0.35s ease;
 }
 
-.hero-lead span {
+.hero-lead-muted {
   color: var(--title-secondary);
+  font-weight: 400;
   transition: color 0.35s ease;
 }
 
+.hero-company-link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.14em;
+  text-decoration-color: color-mix(in srgb, var(--title-secondary) 55%, transparent);
+  transition: color 0.25s ease, text-decoration-color 0.25s ease, opacity 120ms ease-out;
+}
+
+.hero-company-link:active {
+  opacity: 0.65;
+}
+
 .hero-body {
-  max-width: 1200px;
+  max-width: 58ch;
   color: var(--body-color);
   font-size: clamp(0.92rem, 1.1vw, 1.05rem);
   line-height: 1.65;
@@ -43,6 +81,10 @@
   margin-bottom: 1.65rem;
 }
 
+.hero-body p:last-child {
+  margin-bottom: 0;
+}
+
 .hero-body strong {
   color: var(--title-color);
   font-weight: 600;
@@ -53,86 +95,47 @@
 .strike-word {
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
-  text-decoration-color: var(--title-secondary);
+  text-decoration-color: var(--text-muted);
   color: var(--text-muted);
   font-weight: inherit;
-  opacity: 0.72;
-  transition: opacity 0.2s ease, color 0.2s ease, text-decoration-color 0.2s ease;
+  opacity: 1;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
   cursor: default;
 }
 
-.hero-actions {
-  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
-  display: flex;
-  gap: 1.25rem 2rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.contact-trigger {
-  display: inline-flex;
-  gap: 0.4em;
-  align-items: center;
-  margin-top: 0;
-  padding-block: 0.35rem;
-  color: var(--title-color);
-  border-bottom: 2px solid var(--title-color);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.2;
-  transition: color 0.35s ease, border-color 0.35s ease, opacity 120ms ease-out, transform 120ms ease-out;
-}
-
-.contact-trigger:active {
-  opacity: 0.65;
-  transform: scale(0.98);
-}
-
-.contact-trigger.secondary {
-  color: var(--title-secondary);
-  border-bottom-color: var(--border-color);
-}
-
-.contact-trigger svg {
-  width: 0.95em;
-  height: 0.95em;
-  flex: none;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.2s ease;
-}
-
 @media (hover: hover) and (pointer: fine) {
+  .hero-company-link:hover {
+    color: var(--title-color);
+    text-decoration-color: var(--title-color);
+  }
+
   .strike-word:hover {
     opacity: 1;
     color: var(--title-color);
     text-decoration-color: var(--title-color);
   }
-
-  .contact-trigger.secondary:hover {
-    color: var(--title-color);
-    border-bottom-color: var(--title-color);
-  }
-
-  .contact-trigger:hover svg {
-    transform: translate(0.18em, -0.18em);
-  }
 }
 
 @media (max-width: 640px) {
+  .hero-bonsai {
+    margin-bottom: 1rem;
+  }
+
   .hero-eyebrow {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
   }
 
   .hero-lead {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.25rem;
   }
 
   .hero-body p {
     margin-bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bonsai {
+    transition: none;
   }
 }
