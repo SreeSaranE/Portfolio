@@ -10,12 +10,14 @@ function isNode(target: EventTarget | null): target is Node {
 function NavigationBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
 
   // Close menu on ESC key press
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsMenuOpen(false);
+        toggleBtnRef.current?.focus();
       }
     };
     if (isMenuOpen) {
@@ -51,6 +53,7 @@ function NavigationBar() {
       <div className="header-menu-anchor" ref={menuRef}>
         {/* Persistent In-place Morphing Button: 2 lines -> X */}
         <button
+          ref={toggleBtnRef}
           type="button"
           className={`olaolu-toggle-btn ${isMenuOpen ? 'toggle-open' : ''}`}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -64,7 +67,7 @@ function NavigationBar() {
         <nav
           className={`olaolu-menu-plane ${isMenuOpen ? 'is-open' : ''}`}
           aria-label="Navigation Menu"
-          aria-hidden={!isMenuOpen}
+          inert={!isMenuOpen}
         >
           <div className="olaolu-menu-header">
             <NavLink

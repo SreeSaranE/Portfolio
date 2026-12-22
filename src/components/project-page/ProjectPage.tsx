@@ -1,22 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
-import { TechIcon } from '../common/TechIcon';
 import { PROJECTS } from './projectsData';
 import './ProjectPage.css';
-
-function getShortLabel(tag: string): string {
-  switch (tag) {
-    case 'PostgreSQL':
-      return 'Postgres';
-    case 'React Native (Expo)':
-      return 'Expo';
-    case 'Mozilla Readability':
-      return 'Readability';
-    case 'Full-Stack Web':
-      return 'Web';
-    default:
-      return tag;
-  }
-}
 
 function ProjectPage() {
   return (
@@ -29,7 +13,7 @@ function ProjectPage() {
           </p>
         </header>
 
-        <div className="works-grid">
+        <div className="works-specimen-grid">
           {PROJECTS.map((project) => (
             <a
               key={project.slug}
@@ -37,50 +21,26 @@ function ProjectPage() {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="works-item"
+              className="works-specimen-cell"
             >
-              <div className="works-top">
-                <div className="works-brand">
-                  <div className="works-logo-wrap" aria-hidden="true">
-                    <img
-                      src={project.logo}
-                      alt=""
-                      width={800}
-                      height={800}
-                      className="works-logo"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-
-                  <div className="works-item-heading">
-                    <h2 className="works-title">{project.title}</h2>
-                    <p className="works-category">{project.category}</p>
-                  </div>
-                </div>
-
-                <span className="works-number">{project.number}</span>
+              <div className="works-specimen-top">
+                <span className="works-specimen-num">{project.number}</span>
+                <span className="works-specimen-cat">{project.category}</span>
               </div>
 
-              <p className="works-desc">{project.description}</p>
-
-              <div className="works-footer">
-                <div className="works-stack">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="works-stack-item">
-                      <span className="works-stack-bracket" aria-hidden="true">[</span>
-                      <span className="works-stack-content">
-                        <TechIcon tag={tag} size={13} className="works-stack-icon" />
-                        <span>{getShortLabel(tag)}</span>
-                      </span>
-                      <span className="works-stack-bracket" aria-hidden="true">]</span>
-                    </span>
-                  ))}
+              <div className="works-specimen-main">
+                <div className="works-specimen-mark-row">
+                  <span className="works-specimen-symbol" aria-hidden="true">
+                    {project.symbol}
+                  </span>
+                  <h2 className="works-specimen-title">{project.title}</h2>
                 </div>
-                <span className="works-cta">
-                  <span>GitHub</span>
-                  <ArrowUpRight size={14} className="works-arrow" aria-hidden="true" />
-                </span>
+                <p className="works-specimen-desc">{project.description}</p>
+              </div>
+
+              <div className="works-specimen-bottom">
+                <span className="works-specimen-stack">{project.tags.join(' · ')}</span>
+                <ArrowUpRight size={15} className="works-specimen-arrow" aria-hidden="true" />
               </div>
             </a>
           ))}
