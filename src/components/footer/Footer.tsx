@@ -1,4 +1,4 @@
-import { GithubIcon, LinkedinIcon, CvIcon } from '../common/Icons';
+import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import './Footer.css';
 
 function Footer() {
@@ -33,15 +33,6 @@ function Footer() {
         >
           <LinkedinIcon size={14} />
           <span>IN</span>
-        </a>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="footer-social-link"
-        >
-          <CvIcon size={14} />
-          <span>CV</span>
         </a>
       </div>
     </footer>
